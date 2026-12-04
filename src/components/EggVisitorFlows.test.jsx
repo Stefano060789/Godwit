@@ -264,7 +264,13 @@ describe("Egg visitor interactions", () => {
         { campaign_id: 99, metric: "responses", event_count: 50 }
       ], error: null }
       : { data: [{ campaign_id: 42, message_count: 0, latest_messages: [] }], error: null });
-    await render(EggResults, { campaigns: [{ id: 42, name: "Pub" }], canViewMessages: true, onOpenEgg: vi.fn(), t: translate });
+    const onOpenEgg = vi.fn();
+    await render(EggResults, { campaigns: [{ id: 42, name: "Pub" }], canViewMessages: true, onOpenEgg, t: translate });
+    const card = host.querySelector(".egg-result-card");
+    expect(card.open).toBe(false);
+    expect(card.querySelector("summary").textContent).toContain("Customer messages");
+    await click(card.querySelector("summary"));
+    expect(card.open).toBe(true);
     expect(host.textContent).toContain("Poll answer selections: 3");
     expect(host.textContent).toContain("Promotion link clicks: 2");
     expect(host.textContent).toContain("Issue reports: 0");
@@ -272,6 +278,31 @@ describe("Egg visitor interactions", () => {
     expect(host.textContent).toContain("Clearer opening hours would help.");
     expect(host.textContent).not.toContain("53");
     expect(host.textContent).toContain("do not confirm bookings or sales");
+    await click(button("Open Egg"));
+    expect(onOpenEgg).toHaveBeenCalledWith(42);
+  });
+
+  it("filters compact Egg summaries and keeps message counts private from other roles", async () => {
+    supabase.from.mockReturnValue({ select: () => ({ eq: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }) });
+    supabase.rpc.mockImplementation(async (name) => name === "get_workspace_primary_goal_progress"
+      ? { data: [], error: null }
+      : { data: [{ campaign_id: 42, message_count: 2, latest_messages: [] }, { campaign_id: 43, message_count: 7, latest_messages: [] }], error: null });
+    const campaigns = [{ id: 42, name: "Pub" }, { id: 43, name: "Gallery" }];
+    await render(EggResults, { campaigns, canViewMessages: true, onOpenEgg: vi.fn(), t: translate });
+    expect([...host.querySelectorAll(".egg-result-count strong")].map((node) => node.textContent)).toEqual(["2", "7"]);
+    const filter = host.querySelector("select");
+    await act(async () => {
+      filter.value = "43";
+      filter.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(host.querySelectorAll(".egg-result-card")).toHaveLength(1);
+    expect(host.querySelector(".egg-result-card summary").textContent).toContain("Gallery");
+    expect(host.querySelector(".egg-result-count strong").textContent).toBe("7");
+
+    await render(EggResults, { campaigns, canViewMessages: false, onOpenEgg: vi.fn(), t: translate });
+    expect(host.querySelector(".egg-result-count")).toBeNull();
+    await click(host.querySelector(".egg-result-card summary"));
+    expect(host.textContent).toContain("Only workspace owners and editors can view private customer messages.");
   });
 
   it("allows saving a clickable website link after content import is blocked", async () => {
