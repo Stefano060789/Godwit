@@ -26,13 +26,13 @@ function PrivateFeedback({ campaignId, refresh, t }) {
       });
     return () => { active = false; };
   }, [campaignId, refresh]);
-  return <div>
+  return <div className="egg-result-feedback">
     <h4>{t("admin.eggResults.recentFeedback", { defaultValue: "Recent private feedback" })}</h4>
     {error ? <p role="alert">{t("admin.eggResults.feedbackUnavailable", { defaultValue: "Private feedback is unavailable. Try refreshing." })}</p>
       : !feedback ? <p>{t("admin.eggResults.feedbackLoading", { defaultValue: "Loading private feedback…" })}</p>
         : feedback.length ? <ul>{feedback.map((item) => <li key={item.id}>{item.feedback}</li>)}</ul>
           : <p>{t("admin.eggResults.noFeedback", { defaultValue: "No private feedback yet." })}</p>}
-    <p>{t("admin.eggResults.feedbackPreview", { defaultValue: "Showing up to three recent submissions." })}</p>
+    <p className="egg-result-note">{t("admin.eggResults.feedbackPreview", { defaultValue: "Showing up to three recent submissions." })}</p>
   </div>;
 }
 
@@ -99,6 +99,10 @@ export default function EggResults({ campaigns, canViewMessages, onOpenEgg, t })
     {campaigns.length > 0 && canViewMessages && summaries && <p className="egg-message-total">
       {t("admin.eggResults.messageTotal", { count: visibleMessageCount, defaultValue: `Customer messages: ${visibleMessageCount}` })}
     </p>}
+    {campaigns.length > 0 && canViewMessages && <details className="egg-results-info">
+      <summary>{t("admin.eggResults.activityInfo", { defaultValue: "How activity is counted" })}</summary>
+      <p>{t("admin.eggResults.activityLimits", { defaultValue: "Multi-select votes can count more than once. Promotion clicks are recorded only for eligible promotion Eggs, not all menu links, and do not confirm bookings or sales. Small numbers may not represent all visitors." })}</p>
+    </details>}
     <div className="egg-results-grid">
       {visible.map((campaign) => {
         const summary = summaries?.[String(campaign.id)];
@@ -116,9 +120,6 @@ export default function EggResults({ campaigns, canViewMessages, onOpenEgg, t })
             <div className="egg-result-identity">
               <h3>{campaign.name}</h3>
               <span>{campaign.placement_label || t("admin.engagement.scanner.unlabeledPlacement")}</span>
-              <span>{goalKeys.length
-                ? goalKeys.map((key) => t(`quickStart.goals.${key}.title`)).join(" · ")
-                : t("admin.eggResults.noGoal", { defaultValue: "No target set" })}</span>
             </div>
             {canViewMessages && <span className="egg-result-count">
               <strong>{summary?.message_count ?? "—"}</strong>
@@ -127,32 +128,36 @@ export default function EggResults({ campaigns, canViewMessages, onOpenEgg, t })
             <span className="egg-result-chevron" aria-hidden="true">⌄</span>
           </summary>
           <div className="egg-result-content">
-          {canViewMessages && <div className="egg-result-activity">
-            <h4>{t("admin.eggResults.activityTitle", { defaultValue: "Recorded activity · last 30 days" })}</h4>
-            {activityError ? <p role="alert">{t("admin.eggResults.activityUnavailable", { defaultValue: "Activity is unavailable. Try refreshing." })}</p>
-              : !activity ? <p>{t("admin.eggResults.activityLoading", { defaultValue: "Loading activity…" })}</p>
-                : <ul>
-                  <li>{t("admin.eggResults.pollSelections", { defaultValue: "Poll answer selections" })}: {totals.responses || 0}</li>
-                  <li>{t("admin.eggResults.promotionClicks", { defaultValue: "Promotion link clicks" })}: {totals.promotion_clicks || 0}</li>
-                  <li>{t("admin.eggResults.issueReports", { defaultValue: "Issue reports" })}: {totals.issues || 0}</li>
-                  <li>{t("admin.eggResults.privateFeedback", { defaultValue: "Private feedback submissions" })}: {totals.private_reviews || 0}</li>
-                </ul>}
-            <p className="egg-result-note">{t("admin.eggResults.activityLimits", { defaultValue: "Multi-select votes can count more than once. Promotion clicks are recorded only for eligible promotion Eggs, not all menu links, and do not confirm bookings or sales. Small numbers may not represent all visitors." })}</p>
-          </div>}
-          {canViewMessages && <PrivateFeedback campaignId={campaign.id} refresh={refresh} t={t} />}
-          <div className="egg-result-messages">
-            <h4>{t("admin.eggResults.customerMessages", { defaultValue: "Customer messages" })} <span>{summary?.message_count ?? "—"}</span></h4>
-            {!canViewMessages
-              ? <p className="hub-caption">{t("admin.eggResults.managerOnly", { defaultValue: "Only workspace owners and editors can view private customer messages." })}</p>
-              : errors.length
-                ? <p className="hub-caption">{t("admin.eggResults.unavailable", { defaultValue: "Message summary is unavailable. Try refreshing." })}</p>
-                : !summary
-              ? <p className="hub-caption">{t("admin.eggResults.loading", { defaultValue: "Loading messages…" })}</p>
-              : messages.length === 0
-                ? <p className="hub-caption">{t("admin.eggResults.noMessages", { defaultValue: "No customer messages yet." })}</p>
-                : <EggMessageHistory key={`${campaign.id}-${refresh}`} campaignId={campaign.id} preview={messages} total={Number(summary.message_count)} t={t} />}
-          </div>
-          <button type="button" className="goal-text-link" onClick={() => onOpenEgg(campaign.id)}>{t("admin.eggResults.openEgg", { defaultValue: "Open Egg" })} &rarr;</button>
+            <div className="egg-result-meta">
+              <p><strong>{t("admin.hub.goal", { defaultValue: "Goal" })}:</strong> {goalKeys.length
+                ? goalKeys.map((key) => t(`quickStart.goals.${key}.title`)).join(" · ")
+                : t("admin.eggResults.noGoal", { defaultValue: "No target set" })}</p>
+              <button type="button" className="goal-text-link" onClick={() => onOpenEgg(campaign.id)}>{t("admin.eggResults.openEgg", { defaultValue: "Open Egg" })} &rarr;</button>
+            </div>
+            <div className="egg-result-messages">
+              <h4>{t("admin.eggResults.customerMessages", { defaultValue: "Customer messages" })} <span>{summary?.message_count ?? "—"}</span></h4>
+              {!canViewMessages
+                ? <p className="hub-caption">{t("admin.eggResults.managerOnly", { defaultValue: "Only workspace owners and editors can view private customer messages." })}</p>
+                : errors.length
+                  ? <p className="hub-caption">{t("admin.eggResults.unavailable", { defaultValue: "Message summary is unavailable. Try refreshing." })}</p>
+                  : !summary
+                    ? <p className="hub-caption">{t("admin.eggResults.loading", { defaultValue: "Loading messages…" })}</p>
+                    : messages.length === 0
+                      ? <p className="hub-caption">{t("admin.eggResults.noMessages", { defaultValue: "No customer messages yet." })}</p>
+                      : <EggMessageHistory key={`${campaign.id}-${refresh}`} campaignId={campaign.id} preview={messages} total={Number(summary.message_count)} t={t} />}
+            </div>
+            {canViewMessages && <PrivateFeedback campaignId={campaign.id} refresh={refresh} t={t} />}
+            {canViewMessages && <div className="egg-result-activity">
+              <h4>{t("admin.eggResults.activityTitle", { defaultValue: "Recorded activity · last 30 days" })}</h4>
+              {activityError ? <p role="alert">{t("admin.eggResults.activityUnavailable", { defaultValue: "Activity is unavailable. Try refreshing." })}</p>
+                : !activity ? <p>{t("admin.eggResults.activityLoading", { defaultValue: "Loading activity…" })}</p>
+                  : <ul>
+                    <li><span>{t("admin.eggResults.pollSelections", { defaultValue: "Poll answer selections" })}</span><strong>{totals.responses || 0}</strong></li>
+                    <li><span>{t("admin.eggResults.promotionClicks", { defaultValue: "Promotion link clicks" })}</span><strong>{totals.promotion_clicks || 0}</strong></li>
+                    <li><span>{t("admin.eggResults.issueReports", { defaultValue: "Issue reports" })}</span><strong>{totals.issues || 0}</strong></li>
+                    <li><span>{t("admin.eggResults.privateFeedback", { defaultValue: "Private feedback submissions" })}</span><strong>{totals.private_reviews || 0}</strong></li>
+                  </ul>}
+            </div>}
           </div>
         </details>;
       })}

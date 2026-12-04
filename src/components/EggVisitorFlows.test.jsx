@@ -271,13 +271,19 @@ describe("Egg visitor interactions", () => {
     expect(card.querySelector("summary").textContent).toContain("Customer messages");
     await click(card.querySelector("summary"));
     expect(card.open).toBe(true);
-    expect(host.textContent).toContain("Poll answer selections: 3");
-    expect(host.textContent).toContain("Promotion link clicks: 2");
-    expect(host.textContent).toContain("Issue reports: 0");
+    const metrics = [...card.querySelectorAll(".egg-result-activity li")];
+    expect(metrics.map((item) => [item.querySelector("span").textContent, item.querySelector("strong").textContent])).toEqual([
+      ["Poll answer selections", "3"], ["Promotion link clicks", "2"],
+      ["Issue reports", "0"], ["Private feedback submissions", "0"]
+    ]);
     expect(feedbackEq).toHaveBeenCalledWith("campaign_id", 42);
     expect(host.textContent).toContain("Clearer opening hours would help.");
     expect(host.textContent).not.toContain("53");
-    expect(host.textContent).toContain("do not confirm bookings or sales");
+    const info = host.querySelector(".egg-results-info");
+    expect(info.open).toBe(false);
+    await click(info.querySelector("summary"));
+    expect(info.open).toBe(true);
+    expect(info.textContent).toContain("do not confirm bookings or sales");
     await click(button("Open Egg"));
     expect(onOpenEgg).toHaveBeenCalledWith(42);
   });
@@ -290,6 +296,8 @@ describe("Egg visitor interactions", () => {
     const campaigns = [{ id: 42, name: "Pub" }, { id: 43, name: "Gallery" }];
     await render(EggResults, { campaigns, canViewMessages: true, onOpenEgg: vi.fn(), t: translate });
     expect([...host.querySelectorAll(".egg-result-count strong")].map((node) => node.textContent)).toEqual(["2", "7"]);
+    expect(host.querySelectorAll(".egg-results-info")).toHaveLength(1);
+    expect(host.querySelectorAll(".egg-result-card .egg-result-note")).toHaveLength(2);
     const filter = host.querySelector("select");
     await act(async () => {
       filter.value = "43";
