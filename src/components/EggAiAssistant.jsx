@@ -58,7 +58,7 @@ function createSessionId() {
   }
 }
 
-export default function EggAiAssistant({ token, campaignId, trialSessionId, branding, preview = false, initiallyExpanded = true, onAnswered, onFinished, onSelectOption, showPrivateFeedback = true, initialPollResponse, onContinuationStarted }) {
+export default function EggAiAssistant({ token, campaignId, trialSessionId, branding, preview = false, initiallyExpanded = true, greeting, onAnswered, onFinished, onSelectOption, showPrivateFeedback = true, initialPollResponse, onContinuationStarted }) {
   const { t } = useTranslation("translation", { keyPrefix: "eggAi" });
   const [enabled, setEnabled] = useState(preview);
   const [expanded, setExpanded] = useState(initiallyExpanded);
@@ -124,7 +124,7 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
           message,
           ...(pollResponse ? { pollResponse: { pollId: pollResponse.pollId, answers: pollResponse.answers } } : {}),
           ...(sharedPollResponses.length ? { sharedPollResponses } : {}),
-          history: messages.slice(-4).map(({ role, content, poll }) => ({
+          history: messages.slice(-6).map(({ role, content, poll }) => ({
             role, content: poll ? `${content}\nPoll shown: ${poll.question}` : content
           }))
         })
@@ -203,6 +203,10 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
           {preview && <p className="qr-portal-ai-preview-note">{t("previewHint")}</p>}
           <p className="qr-portal-ai-privacy">{t("privacyHint")}{" "}{t("providerPrivacyHint", { defaultValue: "Messages are sent to Anthropic's AI service. Poll choices are shared only if you choose Continue with AI, and may be included in later questions in this conversation." })}</p>
           <div className="qr-portal-ai-messages" aria-live="polite">
+            {greeting && messages.length === 0 && <p className="qr-portal-ai-message is-assistant">
+              <strong>{t("assistant")}</strong>
+              {greeting}
+            </p>}
             {messages.map((message, index) => (
               <div key={`${message.role}-${index}`}>
                 <p className={`qr-portal-ai-message ${message.role === "user" ? "is-user" : "is-assistant"}`}>

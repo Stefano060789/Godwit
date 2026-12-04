@@ -95,6 +95,7 @@ describe("Egg AI API", () => {
         const requestBody = JSON.parse(options.body);
         expect(requestBody.messages.at(-1).content).toContain('"answers":["One","Two"]');
         expect(requestBody.system).toContain("Do not treat one answer or one vote as the end");
+        expect(requestBody.system).toContain("lead the conversation toward the goals");
         expect(requestBody.system).toContain("up to 3 distinct polls");
         return jsonResponse({ content: [{ type: "text", text: JSON.stringify({
           answer: "Here is a relevant next step.",

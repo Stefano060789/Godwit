@@ -2137,7 +2137,6 @@ export default function Admin() {
               const accessCounts = eggAccessCounts[String(campaign.id)] || { qr: 0, nfc: 0 };
               const previewUrl = new URL(url);
               previewUrl.searchParams.set("preview", "1");
-              const goalKeys = getCampaignGoalKeys(campaign);
               return (
                 <article key={campaign.id} id={`egg-card-${campaign.id}`} className="egg-location-card">
                   <header className="egg-card-header">
@@ -2161,15 +2160,6 @@ export default function Admin() {
                       {permission.canDeletePolls && <button onClick={() => handleDeleteQrCampaign(campaign.id, campaign.name)} className="egg-action egg-action-danger">{t("admin.engagement.campaigns.delete")}</button>}
                     </div>
                   </header>
-
-                  <section className="egg-card-goals" aria-label={t("admin.hub.goal", { defaultValue: "Goal" })}>
-                    <span className="egg-card-section-label">{t("admin.hub.goal", { defaultValue: "Goal" })}</span>
-                    <div className="egg-card-goal-list">
-                      {goalKeys.length
-                        ? goalKeys.map((key) => <span className="egg-target" key={key}>{t(`quickStart.goals.${key}.title`)}</span>)
-                        : <span className="egg-card-no-goal">{t("admin.eggResults.noGoal", { defaultValue: "No target set" })}</span>}
-                    </div>
-                  </section>
 
                   <div
                     className="egg-card-stats"

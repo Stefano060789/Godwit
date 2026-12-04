@@ -12,6 +12,8 @@ attached to it.
 - **NFC:** program a compatible NFC tag with the Egg's NFC link (`?via=nfc`).
   Put a QR code or short instruction beside the tag as a fallback for phones
   that cannot read NFC.
+- **Link:** copy the Egg link from its dashboard card to share it directly.
+  The copied link uses the QR access URL, so its visits are attributed to QR.
 - **Image recognition:** not included. An ordinary image cannot open a link
   through a standard camera without a QR pattern, NFC tag, or recognition
   technology.
@@ -92,10 +94,11 @@ content; unsupported browsers use an NFC writer app instead.
 ## Dashboard and connections
 
 The dashboard is a visual hub: **Business Data** and **Goal** on the left,
-a central **Eggs** circle with QR/NFC symbols, **Results** on the right, and
+a central **Eggs** circle with QR, NFC, and link symbols, **Results** on the right, and
 **Settings** below. The chosen page opens underneath. `/admin` opens Eggs;
 legacy Overview links open Goal. Existing polls, actions, feedback, and
 connection URLs remain supported. **More tools** lives inside Settings.
+Egg cards omit the goal list; assigned goals remain available when editing an Egg.
 
 **Business Data** holds notes, imported website snapshots, and Instagram and
 Facebook links shared with every Egg. Only social links are saved; their

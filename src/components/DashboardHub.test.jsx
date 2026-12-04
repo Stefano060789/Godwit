@@ -27,6 +27,7 @@ describe("Egg dashboard hub", () => {
     expect(markup.match(/<button /g)).toHaveLength(7);
     expect(markup).toContain(">QR<");
     expect(markup).toContain(">NFC<");
+    expect(markup.indexOf(">NFC<")).toBeLessThan(markup.indexOf(">Link<"));
     expect(markup).not.toContain("Workspace");
     expect(markup).not.toContain("Overview");
     expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
@@ -43,5 +44,7 @@ describe("Egg dashboard hub", () => {
     for (const tab of ["your-business", "business", "goal", "results", "goal-progress"]) {
       expect(i18n.exists(`admin.hub.descriptions.${tab}`)).toBe(true);
     }
+    const markup = renderToStaticMarkup(createElement(DashboardHub, { activeTab: "engagement", onSelect: vi.fn(), t: i18n.t.bind(i18n) }));
+    expect(markup).toContain(`>${i18n.t("admin.hub.link")}<`);
   });
 });

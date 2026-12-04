@@ -106,8 +106,9 @@
 .dashboard-hub-egg[aria-current="page"] strong { text-decoration: underline; text-underline-offset: .25rem; }
 .dashboard-hub-egg img { width: 88px; height: 99px; clip-path: ellipse(49% 48% at 50% 50%); object-fit: contain; }
 .dashboard-hub-egg strong { margin-top: .35rem; font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; }
-.dashboard-hub-access { display: flex; gap: .85rem; margin-top: .5rem; color: var(--hub-muted); }
+.dashboard-hub-access { display: grid; grid-template-columns: max-content max-content; justify-content: center; gap: .4rem; margin-top: .5rem; color: var(--hub-muted); }
 .dashboard-hub-access > span { display: flex; align-items: center; gap: .25rem; padding: .25rem .4rem; border: 1px solid var(--hub-line); border-radius: .4rem; background: var(--hub-surface); font-size: .65rem; font-weight: 700; }
+.dashboard-hub-access > span:last-child { grid-column: 1 / -1; justify-self: center; }
 .dashboard-hub-access svg { width: 18px; height: 18px; }
 .workspace-page .dashboard-hub-settings { grid-column: 1 / -1; grid-row: 2; width: min(100%, 260px); justify-self: center; min-height: 64px; }
 .dashboard-hub-settings .dashboard-hub-chevron { display: none; }
@@ -247,9 +248,6 @@
 .egg-action-secondary:hover { background: var(--hub-active); border-color: var(--hub-accent); }
 .egg-action-danger { color: #933b32; background: #fff9f5; border-color: #e8c5bb; }
 .egg-action-danger:hover { background: #f9e9e3; border-color: #d99a89; }
-.egg-card-goals { display: flex; align-items: flex-start; gap: .7rem; }
-.egg-card-section-label { flex: 0 0 auto; padding-top: .32rem; color: var(--hub-muted); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.egg-card-goal-list { display: flex; flex-wrap: wrap; gap: .4rem; }
 .egg-edit-trigger { border-color: var(--hub-line); color: var(--hub-ink); background: var(--hub-surface); }
 .egg-edit-trigger:hover, .egg-edit-cancel:hover { background: var(--hub-active); }
 .egg-edit-form { border-color: var(--hub-line); color: var(--hub-ink); background: var(--hub-soft); }
@@ -260,7 +258,6 @@
 .egg-edit-cancel { border-color: var(--hub-line); color: var(--hub-ink); background: var(--hub-surface); }
 [data-theme="dark"] .egg-edit-save { color: var(--canvas); }
 .egg-workspace .egg-target { display: inline-flex; align-items: center; margin: 0; padding: .32rem .65rem; background: #e4efed; color: #295e5b; border: 1px solid #d0e0dc; border-radius: 99px; font-weight: 650; font-size: .72rem; line-height: 1.25; }
-.egg-card-no-goal { padding: .3rem 0; color: var(--hub-muted); font-size: .8rem; }
 .egg-card-stats { display: flex; gap: .6rem; }
 .egg-card-stats > div { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: .4rem; min-width: 112px; padding: .55rem .75rem; border: 1px solid var(--hub-line); border-radius: .7rem; background: color-mix(in srgb, var(--hub-surface) 86%, var(--hub-background)); }
 .egg-card-stats > div > span { grid-row: span 2; align-self: center; color: var(--hub-accent); font-size: .7rem; font-weight: 800; letter-spacing: .05em; }
@@ -355,7 +352,6 @@
   .egg-workspace .egg-location-card { padding: .9rem; }
   .egg-card-header { flex-direction: column; }
   .egg-card-manage-actions { justify-content: flex-start; }
-  .egg-card-goals { flex-direction: column; gap: .4rem; }
   .egg-card-share { padding: .65rem; }
   .egg-card-share-actions { gap: .4rem; }
   .egg-card-share-actions .egg-action, .egg-card-share-actions .hub-secondary-action { min-height: 36px; padding: .48rem .6rem; font-size: .72rem; }

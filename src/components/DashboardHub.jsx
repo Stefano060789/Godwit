@@ -7,6 +7,8 @@ export function HubIcon({ type }) {
       </> : type === "nfc" ? <>
         <path d="M8 8a6 6 0 0 1 0 8M12 5a10 10 0 0 1 0 14M16 2a14 14 0 0 1 0 20" />
         <circle cx="4" cy="12" r="1" />
+      </> : type === "link" ? <>
+        <path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7" />
       </> : type === "yourBusiness" ? <>
         <path d="M3 10h18v11H3zM2 10l2-7h16l2 7M7 14h4v7M15 14h3M7 7h.01M12 7h.01M17 7h.01" />
       </> : type === "business" ? <>
@@ -57,7 +59,10 @@ export default function DashboardHub({ activeTab, onSelect, t }) {
       <button type="button" className="dashboard-hub-egg" aria-current={activeTab === "engagement" ? "page" : undefined} onClick={() => onSelect("engagement")}>
         <img src="/godwit-logo.png" alt="" width="88" height="99" />
         <strong>{labels.engagement}</strong>
-        <span className="dashboard-hub-access"><span><HubIcon type="qr" />QR</span><span><HubIcon type="nfc" />NFC</span></span>
+        <span className="dashboard-hub-access">
+          <span><HubIcon type="qr" />QR</span><span><HubIcon type="nfc" />NFC</span>
+          <span><HubIcon type="link" />{t("admin.hub.link", { defaultValue: "Link" })}</span>
+        </span>
       </button>
       <div className="dashboard-hub-outputs">
         <svg className="dashboard-hub-connector" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">

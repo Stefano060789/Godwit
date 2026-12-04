@@ -66,7 +66,6 @@ describe("Egg visitor interactions", () => {
     const logging = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal("fetch", vi.fn(async () => json({}, 503)));
     await render(EggGuide, { token: "example-egg", menu, goalKeys: ["preferences"] });
-    await click(button("Ask a question"));
     expect(host.querySelector('[role="alert"]').textContent).toContain("AI guide is unavailable");
     expect(logging).toHaveBeenCalled();
     await click(button("Back"));
@@ -98,7 +97,7 @@ describe("Egg visitor interactions", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     await render(EggGuide, { token: "example-egg", menu, goalKeys: ["preferences"] });
-    await click(button("Ask a question"));
+    expect(host.textContent).toContain("Welcome");
     await fill(host.querySelector("#egg-ai-question"), "I would enjoy more menu choices.");
     await submit(host.querySelector(".qr-portal-ai-form"));
     expect(host.querySelectorAll('input[type="checkbox"]')).toHaveLength(3);
@@ -136,14 +135,16 @@ describe("Egg visitor interactions", () => {
       : json({ answer: "Here is the supplied artist story.", followUps: [{ label: "Explore the story", message: "Tell me more about the artist." }] }));
     vi.stubGlobal("fetch", fetchMock);
     await render(EggGuide, { token: "example-egg", menu: { ...menu, items: [{ item_id: 9, item_type: "poll", poll_id: 101, campaign_id: 42, trial_session_id: sessionId }] }, goalKeys: ["feedback"] });
+        await click(button("Back"));
     await click(button("Give quick feedback"));
     await click(host.querySelector('input[type="radio"]'));
     clock.mockReturnValue(1000);
     await click(button("Submit"));
-    expect(fetchMock).not.toHaveBeenCalled();
+    const chatCalls = () => fetchMock.mock.calls.filter(([, options]) => JSON.parse(options.body).action === "chat");
+    expect(chatCalls()).toHaveLength(0);
     await click(button("Continue with AI"));
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(JSON.parse(fetchMock.mock.calls[1][1].body).pollResponse).toEqual({ pollId: 101, answers: ["Art"] });
+    expect(chatCalls()).toHaveLength(1);
+    expect(JSON.parse(chatCalls()[0][1].body).pollResponse).toEqual({ pollId: 101, answers: ["Art"] });
     expect(button("Explore the story")).toBeTruthy();
     expect(host.textContent).not.toContain("seeGodwitFeatures");
   });
@@ -200,7 +201,6 @@ describe("Egg visitor interactions", () => {
         suggestions: [{ id: "7", type: "info", title: "Menu" }]
       })));
     await render(EggGuide, { token: "example-egg", menu, goalKeys: ["information"] });
-    await click(button("Ask a question"));
     await fill(host.querySelector("#egg-ai-question"), "Where is the menu?");
     await submit(host.querySelector(".qr-portal-ai-form"));
     const links = [...host.querySelectorAll('a[target="_blank"]')];
@@ -227,7 +227,6 @@ describe("Egg visitor interactions", () => {
     vi.stubGlobal("fetch", fetchMock);
     const items = [...menu.items, { item_id: 8, item_type: "reward", title: "Today's offer", body: "A supplied offer" }];
     await render(EggGuide, { token: "example-egg", menu: { ...menu, items }, goalKeys: ["promotion"] });
-    await click(button("Ask a question"));
     await fill(host.querySelector("#egg-ai-question"), "What is available?");
     await submit(host.querySelector(".qr-portal-ai-form"));
     await click(host.querySelector('a[href="#egg-option-8"]'));

@@ -41,7 +41,8 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
     () => buildGuideIntents({ goalKeys, items, aiEnabled: aiAvailable, canReport: Boolean(campaignId) }),
     [goalKeys, items, aiAvailable, campaignId]
   );
-  const [currentId, setCurrentId] = useState(intents.length === 1 ? intents[0].id : null);
+  const hasAssistant = intents.some((intent) => intent.kind === "ask");
+  const [currentId, setCurrentId] = useState(hasAssistant ? "ask" : intents.length === 1 ? intents[0].id : null);
   const [doneIds, setDoneIds] = useState([]);
   const [skippedIds, setSkippedIds] = useState([]);
   const [assistantOpened, setAssistantOpened] = useState(currentId === "ask");
@@ -69,6 +70,7 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
         trialSessionId={trialSessionId}
         branding={branding}
         preview={menu.aiPreview}
+        greeting={portalMessage || portalTitle || t("eggGuide.aiGreeting", { defaultValue: "Hi! I'm here to help with your visit. What would you like to know or do?" })}
         onFinished={() => { markDone(intent.id); setCurrentId(null); }}
         initialPollResponse={continuationRequest}
         onContinuationStarted={() => { setContinuationRequest(null); setPendingPollResponse(null); }}
@@ -166,9 +168,11 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
       {current && intents.length > 1 && <div className="egg-guide-footer">
         <button type="button" className="egg-guide-continue" onClick={() => {
           if (!doneIds.includes(current.id)) setSkippedIds((existing) => [...existing, current.id]);
-          setCurrentId(null);
+          setCurrentId(hasAssistant && current.kind !== "ask" ? "ask" : null);
         }}>
-          {doneIds.includes(current.id)
+          {hasAssistant && current.kind !== "ask"
+            ? t("eggGuide.backToChat", { defaultValue: "Back to the conversation" })
+            : doneIds.includes(current.id)
             ? t("eggGuide.continueDone", { defaultValue: "Done — what's next?" })
             : t("eggGuide.continueSkip", { defaultValue: "Skip — show other options" })}
         </button>
