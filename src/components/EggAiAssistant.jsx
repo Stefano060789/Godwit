@@ -201,7 +201,6 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
       {expanded && (
         <div className="qr-portal-ai-content">
           {preview && <p className="qr-portal-ai-preview-note">{t("previewHint")}</p>}
-          <p className="qr-portal-ai-privacy">{t("privacyHint")}{" "}{t("providerPrivacyHint", { defaultValue: "Messages are sent to Anthropic's AI service. Poll choices are shared only if you choose Continue with AI, and may be included in later questions in this conversation." })}</p>
           <div className="qr-portal-ai-messages" aria-live="polite">
             {greeting && messages.length === 0 && <p className="qr-portal-ai-message is-assistant">
               <strong>{t("assistant")}</strong>
@@ -257,6 +256,9 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
                 )}
               </div>
             ))}
+            {sending && <p className="qr-portal-ai-message is-assistant is-typing" role="status" aria-label={t("thinking")}>
+              <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
+            </p>}
           </div>
           {showPrivateFeedback && goalKeys.includes("reviews") && !preview && (
             <EggReviewFeedback campaignId={campaignId} trialSessionId={trialSessionId} />
@@ -301,6 +303,10 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
               </button>
             </div>
           </form>
+          <details className="qr-portal-ai-privacy-note">
+            <summary>{t("privacyShort", { defaultValue: "Please don't share sensitive details" })}</summary>
+            <p>{t("privacyHint")}{" "}{t("providerPrivacyHint", { defaultValue: "Messages are sent to Anthropic's AI service. Poll choices are shared only if you choose Continue with AI, and may be included in later questions in this conversation." })}</p>
+          </details>
           {error && <p role="alert" className="qr-portal-ai-error">{error}</p>}
           {onFinished && messages.length > 0 && <button type="button" className="egg-guide-back" disabled={sending} onClick={onFinished}>
             {t("finishConversation", { defaultValue: "I'm done — show other options" })}

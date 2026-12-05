@@ -6,6 +6,7 @@
     "title": "Ti serve una mano?",
     "description": "Fai una domanda o scegli un suggerimento.",
     "privacyHint": "Il tuo messaggio ci aiuta a rispondere. Non condividere dati personali sensibili.",
+    "privacyShort": "Non condividere dati sensibili",
     "reviewTitle": "Lascia un feedback privato all'attività",
     "reviewDescription": "Il feedback viene salvato in Godwit per l'attività e non viene pubblicato. Evita di condividere dati personali o sensibili.",
     "reviewLabel": "Il tuo feedback",

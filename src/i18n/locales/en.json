@@ -81,6 +81,7 @@
     "title": "Need a hand?",
     "description": "Ask a question or choose a suggestion.",
     "privacyHint": "Your message helps us answer. Please don't share sensitive personal details.",
+    "privacyShort": "Please don't share sensitive details",
     "reviewTitle": "Leave private feedback for the business",
     "reviewDescription": "This is saved in Godwit for the business and is not posted publicly. Please avoid personal or sensitive information.",
     "reviewLabel": "Your feedback",
