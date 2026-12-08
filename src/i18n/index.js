@@ -33,9 +33,8 @@ i18n
     supportedLngs: SUPPORTED_LANGUAGES.map((lang) => lang.code),
     interpolation: { escapeValue: false },
     detection: {
-      // Remembers the visitor's choice; otherwise falls back to their browser
-      // language if we support it, then to DEFAULT_LANGUAGE.
-      order: ["localStorage", "navigator"],
+      // Start in English unless the visitor has already chosen a language.
+      order: ["localStorage"],
       caches: ["localStorage"],
       lookupLocalStorage: "godwit_lang"
     }

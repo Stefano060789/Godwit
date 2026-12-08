@@ -4,6 +4,7 @@ import DonationCard from "./DonationCard";
 import EggAiAssistant from "./EggAiAssistant";
 import EggReviewFeedback from "./EggReviewFeedback";
 import InlinePollVote from "./InlinePollVote";
+import LanguageSwitcher from "./LanguageSwitcher";
 import IssueReportForm from "./IssueReportForm";
 import { accessibilityTagIcon, accessibilityTagLabel } from "../lib/accessibilityTags";
 import { INTENT_ICONS, buildGuideIntents, pickNextIntent } from "../lib/eggGuide";
@@ -114,6 +115,7 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
 
   return <main className="egg-guide" style={{ "--egg-brand": brand, "--egg-brand-ink": brandInk }}>
     <header className="egg-guide-header">
+      <LanguageSwitcher className="egg-guide-language" />
       {branding.logoUrl && <img src={branding.logoUrl} alt={`${branding.brandName || "Venue"} logo`} className="egg-guide-logo" />}
       <p className="egg-guide-brand">{branding.brandName || "Godwit"}</p>
       {intents.length > 1 && <p>{t("eggGuide.optionalOptions", { defaultValue: "Choose what is useful to you. Everything is optional." })}</p>}

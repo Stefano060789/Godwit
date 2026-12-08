@@ -244,12 +244,21 @@ textarea {
   overflow-wrap: anywhere;
 }
 
-.qr-portal-ai-message strong {
+.qr-portal-ai-message > strong {
   display: block;
   margin-bottom: 2px;
   color: var(--teal);
   font-size: 0.72rem;
 }
+
+.qr-portal-ai-message-content > :first-child { margin-top: 0; }
+.qr-portal-ai-message-content > :last-child { margin-bottom: 0; }
+.qr-portal-ai-message-content p,
+.qr-portal-ai-message-content ul,
+.qr-portal-ai-message-content ol { margin: 0 0 8px; }
+.qr-portal-ai-message-content ul,
+.qr-portal-ai-message-content ol { padding-left: 1.25rem; }
+.qr-portal-ai-message-content strong { color: inherit; font-size: inherit; }
 
 .qr-portal-ai-message.is-user {
   justify-self: end;
@@ -3412,7 +3421,8 @@ textarea {
 .egg-guide-panel .qr-portal-ai-messages { gap: 10px; }
 .egg-guide-panel .qr-portal-ai-message { max-width: 88%; padding: 11px 15px; border: 0; border-radius: 18px 18px 18px 6px; background: var(--surface-soft); font-size: 0.95rem; line-height: 1.5; }
 .egg-guide-panel .qr-portal-ai-message.is-user { border-radius: 18px 18px 6px 18px; background: var(--egg-brand); color: var(--egg-brand-ink); }
-.egg-guide-panel .qr-portal-ai-message strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.egg-guide-panel .qr-portal-ai-message > strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.egg-guide-header .language-switcher { border-color: var(--line); background: var(--surface); color: var(--ink); }
 .qr-portal-ai-message.is-typing { display: flex; gap: 5px; align-items: center; width: fit-content; min-height: 40px; }
 .qr-portal-ai-message.is-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: egg-typing 1.2s ease-in-out infinite; }
 .qr-portal-ai-message.is-typing span:nth-child(2) { animation-delay: 0.15s; }

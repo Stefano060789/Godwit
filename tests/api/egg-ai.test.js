@@ -94,6 +94,7 @@ describe("Egg AI API", () => {
       if (href === "https://api.anthropic.com/v1/messages") {
         const requestBody = JSON.parse(options.body);
         expect(requestBody.messages.at(-1).content).toContain('"answers":["One","Two"]');
+        expect(requestBody.system).toContain("Always respond in German");
         expect(requestBody.system).toContain("Do not treat one answer or one vote as the end");
         expect(requestBody.system).toContain("lead the conversation toward the goals");
         expect(requestBody.system).toContain("up to 3 distinct polls");
@@ -111,13 +112,12 @@ describe("Egg AI API", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     const response = makeResponse();
-    await handler(makeChatRequest({ pollResponse }), response);
+    await handler(makeChatRequest({ pollResponse, language: "de" }), response);
     expect(response.statusCode).toBe(status);
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes("api.anthropic.com"))).toHaveLength(status === 200 ? 1 : 0);
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes("reserve_egg_ai_turn"))).toHaveLength(status === 200 ? 1 : 0);
     if (status === 200) expect(response.body.followUps).toEqual([
-      { label: "Explore the menu", message: "Which supplied menu options match my preferences?" },
-      { label: "Our location", message: "Where is the business located?" }
+      { label: "Explore the menu", message: "Which supplied menu options match my preferences?" }
     ]);
   });
 
@@ -152,8 +152,7 @@ describe("Egg AI API", () => {
     await handler(makeChatRequest({ sharedPollResponses: [{ pollId: 91, answers: ["Vegetarian"] }] }), response);
     expect(response.statusCode).toBe(200);
     expect(response.body.suggestions).toEqual([
-      { id: "18", type: "reward", title: "Lunch offer" },
-      { id: "guide:report", type: "report", title: "Report an issue" }
+      { id: "18", type: "reward", title: "Lunch offer" }
     ]);
     const invalid = makeResponse();
     await handler(makeChatRequest({ sharedPollResponses: [{ pollId: 91, answers: ["Invented"] }] }), invalid);

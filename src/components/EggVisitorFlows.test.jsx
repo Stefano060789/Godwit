@@ -10,13 +10,23 @@ import EggResults from "./EggResults";
 import { supabase } from "../lib/supabase";
 import en from "../i18n/locales/en.json";
 
+const mockI18n = vi.hoisted(() => {
+  const instance = { resolvedLanguage: "en", language: "en", changeLanguage: vi.fn() };
+  instance.changeLanguage.mockImplementation((language) => {
+    instance.resolvedLanguage = language;
+    instance.language = language;
+  });
+  return instance;
+});
+
 vi.mock("../lib/supabase", () => ({
   supabase: { rpc: vi.fn(), from: vi.fn(), auth: { getSession: vi.fn(), getUser: vi.fn() } }
 }));
 const translate = (key, options = {}) => key.split(".").reduce((value, part) => value?.[part], en) || options.defaultValue || key;
 vi.mock("react-i18next", () => ({
   useTranslation: (_namespace, options = {}) => ({
-    t: (key, values) => translate(options.keyPrefix ? `${options.keyPrefix}.${key}` : key, values)
+    t: (key, values) => translate(options.keyPrefix ? `${options.keyPrefix}.${key}` : key, values),
+    i18n: mockI18n
   })
 }));
 
@@ -44,6 +54,12 @@ const submit = async (form) => { await act(async () => form.dispatchEvent(new Ev
 
 beforeEach(() => {
   vi.resetAllMocks();
+  mockI18n.resolvedLanguage = "en";
+  mockI18n.language = "en";
+  mockI18n.changeLanguage.mockImplementation((language) => {
+    mockI18n.resolvedLanguage = language;
+    mockI18n.language = language;
+  });
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   sessionStorage.clear();
   localStorage.clear();
@@ -88,7 +104,7 @@ describe("Egg visitor interactions", () => {
       if (body.action === "config") return json({ enabled: true, goalKeys: ["preferences"], feedbackTopics: [] });
       chats++;
       return json(chats === 1 ? {
-        answer: "Which choices would you like?", poll: { id: 91, question: "Which menu choices?", answers: ["One", "Two", "Three"], multipleChoice: true }
+        answer: "**Which choices would you like?**", poll: { id: 91, question: "Which menu choices?", answers: ["One", "Two", "Three"], multipleChoice: true }
       } : {
         answer: "Those preferences help. Which event interests you?",
         poll: { id: 92, question: "Which event?", answers: ["One", "Two", "Three"], multipleChoice: false },
@@ -98,8 +114,17 @@ describe("Egg visitor interactions", () => {
     vi.stubGlobal("fetch", fetchMock);
     await render(EggGuide, { token: "example-egg", menu, goalKeys: ["preferences"] });
     expect(host.textContent).toContain("Welcome");
+    const languageSwitcher = host.querySelector(".egg-guide-language");
+    expect(languageSwitcher.value).toBe("en");
+    expect([...languageSwitcher.options].map(({ value }) => value)).toEqual(["en", "de", "it", "sl"]);
+    languageSwitcher.value = "de";
+    await act(async () => languageSwitcher.dispatchEvent(new Event("change", { bubbles: true })));
+    expect(mockI18n.changeLanguage).toHaveBeenCalledWith("de");
     await fill(host.querySelector("#egg-ai-question"), "I would enjoy more menu choices.");
     await submit(host.querySelector(".qr-portal-ai-form"));
+    expect(host.querySelector(".qr-portal-ai-message-content strong").textContent).toBe("Which choices would you like?");
+    const chatRequest = fetchMock.mock.calls.map(([, options]) => JSON.parse(options.body)).find(({ action }) => action === "chat");
+    expect(chatRequest.language).toBe("de");
     expect(host.querySelectorAll('input[type="checkbox"]')).toHaveLength(3);
     await click(host.querySelectorAll('input[type="checkbox"]')[0]);
     await click(host.querySelectorAll('input[type="checkbox"]')[1]);

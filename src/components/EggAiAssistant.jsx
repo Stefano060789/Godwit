@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import ReactMarkdown from "react-markdown";
 import InlinePollVote from "./InlinePollVote";
 import { supabase } from "../lib/supabase";
 import EggReviewFeedback from "./EggReviewFeedback";
@@ -21,6 +22,7 @@ const GOAL_PROMPTS = {
   reviews: "shareFeedback"
 };
 const DEFAULT_PROMPTS = ["askQuestion", "findInformation", "sharePreference"];
+const markdownComponents = { a: ({ children }) => <span>{children}</span> };
 
 export function buildGuidedPrompts(goalKeys, feedbackTopics, t) {
   const promptKeys = goalKeys.length
@@ -59,7 +61,7 @@ function createSessionId() {
 }
 
 export default function EggAiAssistant({ token, campaignId, trialSessionId, branding, preview = false, initiallyExpanded = true, greeting, onAnswered, onFinished, onSelectOption, showPrivateFeedback = true, initialPollResponse, onContinuationStarted }) {
-  const { t } = useTranslation("translation", { keyPrefix: "eggAi" });
+  const { t, i18n } = useTranslation("translation", { keyPrefix: "eggAi" });
   const [enabled, setEnabled] = useState(preview);
   const [expanded, setExpanded] = useState(initiallyExpanded);
   const [messages, setMessages] = useState([]);
@@ -119,6 +121,7 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
         body: JSON.stringify({
           action: "chat",
           token,
+          language: i18n.resolvedLanguage || i18n.language || "en",
           sessionId,
           trialSessionId,
           message,
@@ -202,16 +205,18 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
         <div className="qr-portal-ai-content">
           {preview && <p className="qr-portal-ai-preview-note">{t("previewHint")}</p>}
           <div className="qr-portal-ai-messages" aria-live="polite">
-            {greeting && messages.length === 0 && <p className="qr-portal-ai-message is-assistant">
+            {greeting && messages.length === 0 && <div className="qr-portal-ai-message is-assistant">
               <strong>{t("assistant")}</strong>
-              {greeting}
-            </p>}
+              <div className="qr-portal-ai-message-content"><ReactMarkdown components={markdownComponents}>{greeting}</ReactMarkdown></div>
+            </div>}
             {messages.map((message, index) => (
               <div key={`${message.role}-${index}`}>
-                <p className={`qr-portal-ai-message ${message.role === "user" ? "is-user" : "is-assistant"}`}>
+                <div className={`qr-portal-ai-message ${message.role === "user" ? "is-user" : "is-assistant"}`}>
                   <strong>{message.role === "user" ? t("you") : t("assistant")}</strong>
-                  {message.content}
-                </p>
+                  <div className="qr-portal-ai-message-content">{message.role === "assistant"
+                    ? <ReactMarkdown components={markdownComponents}>{message.content}</ReactMarkdown>
+                    : message.content}</div>
+                </div>
                 {message.businessLinks?.length > 0 && <div className="qr-portal-ai-suggestions">
                   <p>{t("businessLinks", { defaultValue: "Links supplied by the business" })}</p>
                   {message.businessLinks.map((link) => <a key={link.url} href={safeBusinessUrl(link.url)}
