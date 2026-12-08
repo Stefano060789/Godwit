@@ -203,6 +203,7 @@ textarea {
 
 .qr-portal-ai-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin-top: 14px;
 }
@@ -229,11 +230,13 @@ textarea {
 .qr-portal-ai-messages,
 .qr-portal-ai-suggestions {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
 .qr-portal-ai-message {
   max-width: 90%;
+  min-width: 0;
   margin: 0;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -259,6 +262,11 @@ textarea {
 .qr-portal-ai-message-content ul,
 .qr-portal-ai-message-content ol { padding-left: 1.25rem; }
 .qr-portal-ai-message-content strong { color: inherit; font-size: inherit; }
+.qr-portal-ai-message-content pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 
 .qr-portal-ai-message.is-user {
   justify-self: end;
@@ -279,6 +287,7 @@ textarea {
 
 .qr-portal-ai-suggestion {
   display: block;
+  min-width: 0;
   padding: 9px 11px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -286,6 +295,7 @@ textarea {
   color: var(--teal);
   font-size: 0.86rem;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .qr-portal-ai-suggestion:hover {
@@ -301,6 +311,7 @@ textarea {
 
 .qr-portal-ai-prompt {
   min-height: 34px;
+  max-width: 100%;
   padding: 6px 10px;
   border: 1px solid var(--teal);
   border-radius: 999px;
@@ -310,6 +321,7 @@ textarea {
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 .qr-portal-ai-prompt:hover {

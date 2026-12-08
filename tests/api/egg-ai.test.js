@@ -328,6 +328,8 @@ describe("Egg AI API", () => {
         expect(requestBody.system).toContain("For a cafe or pub, help with menu and drink information");
         expect(requestBody.system).toContain("How was the service?");
         expect(requestBody.system).toContain("under 45 words");
+        expect(requestBody.system).toContain("short, natural overview");
+        expect(requestBody.system).toContain("Do not repeat the same question");
         expect(requestBody.system).toContain("prefer at most one matching existing poll");
         expect(requestBody.system).toContain("create one short neutral poll for that interest");
         expect(requestBody.messages.at(-1).content).toBe("Do you have step-free access?");
@@ -347,6 +349,39 @@ describe("Egg AI API", () => {
     expect(response.statusCode).toBe(200);
     expect(response.body.answer).toContain("step-free ramp");
     expect(response.body.suggestions).toEqual([{ id: "17", type: "poll", title: "How was the service?" }]);
+  });
+
+  it.each([
+    ["plain JSON", '{"answer":"A short answer.","followUps":[{"label":"Rooms","message":"Tell me about rooms."}]}', 200],
+    ["fenced JSON", '```json\n{"answer":"A short answer.","followUps":[{"label":"Rooms","message":"Tell me about rooms."}]}\n```', 200],
+    ["prose followed by fenced JSON", 'A long introduction.\n\n```json\n{"answer":"A short answer.","followUps":[{"label":"Rooms","message":"Tell me about rooms."}]}\n```', 200],
+    ["malformed fenced JSON", 'Introduction\n```json\n{"answer":"truncated"\n```', 503],
+    ["truncated JSON", '{"answer":"truncated"', 503]
+  ])("handles %s without exposing response metadata", async (_name, text, status) => {
+    configureEnvironment();
+    const logging = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", vi.fn(async (url) => {
+      const href = String(url);
+      if (href.includes("/qr_campaigns?token=")) return jsonResponse([{ id: 42, workspace_id: "workspace-1", name: "Hotel", is_active: true, ai_enabled: true }]);
+      if (href.includes("/rpc/check_egg_trial_session")) return jsonResponse(true);
+      if (href.includes("/egg_ai_sources?") || href.includes("/workspace_ai_sources?")) return jsonResponse([]);
+      if (href.includes("/rpc/get_public_qr_campaign_items") || href.includes("/rpc/get_public_qr_campaign")) return jsonResponse([]);
+      if (href.includes("/rpc/reserve_egg_ai_turn")) return new Response(null, { status: 204 });
+      if (href === "https://api.anthropic.com/v1/messages") return jsonResponse({ content: [{ type: "text", text }] });
+      throw new Error(`Unexpected request: ${href}`);
+    }));
+
+    const response = makeResponse();
+    await handler(makeChatRequest(), response);
+    expect(response.statusCode).toBe(status);
+    if (status === 200) {
+      expect(response.body.answer).toBe("A short answer.");
+      expect(response.body.followUps).toEqual([{ label: "Rooms", message: "Tell me about rooms." }]);
+    } else {
+      expect(response.body.error).toContain("couldn't respond");
+      expect(logging).toHaveBeenCalled();
+    }
+    logging.mockRestore();
   });
 
   it("blocks Egg AI requests after the customer's trial session is no longer allowed", async () => {
