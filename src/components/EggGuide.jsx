@@ -47,12 +47,15 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
   const [doneIds, setDoneIds] = useState([]);
   const [skippedIds, setSkippedIds] = useState([]);
   const [assistantOpened, setAssistantOpened] = useState(currentId === "ask");
+  const [offerGoalStep, setOfferGoalStep] = useState(true);
   const [pendingPollResponse, setPendingPollResponse] = useState(null);
   const [continuationRequest, setContinuationRequest] = useState(null);
   const brand = getReadableBrandColor(branding.primaryColor);
   const brandInk = getContrastingTextColor(brand);
   const current = intents.find((intent) => intent.id === currentId) || null;
   const next = pickNextIntent(intents, [...doneIds, ...skippedIds]) || pickNextIntent(intents, doneIds);
+  const goalStep = intents.find((intent) => intent.fromGoal && intent.kind !== "ask"
+    && !doneIds.includes(intent.id) && !skippedIds.includes(intent.id));
   const label = (kind, part) => t(`eggGuide.intents.${kind}.${part}`, { defaultValue: DEFAULT_COPY[kind][part === "title" ? 0 : 1] });
 
   function markDone(id) {
@@ -71,7 +74,9 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
         trialSessionId={trialSessionId}
         branding={branding}
         preview={menu.aiPreview}
-        greeting={portalMessage || portalTitle || t("eggGuide.aiGreeting", { defaultValue: "Hi! I'm here to help with your visit. What would you like to know or do?" })}
+        initialConfig={menu.aiConfig}
+        greeting={portalMessage || portalTitle}
+        onAnswered={({ hasAction }) => setOfferGoalStep(!hasAction)}
         onFinished={() => { markDone(intent.id); setCurrentId(null); }}
         initialPollResponse={continuationRequest}
         onContinuationStarted={() => { setContinuationRequest(null); setPendingPollResponse(null); }}
@@ -152,11 +157,21 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
 
     {(current || assistantOpened) && <section className="egg-guide-body" hidden={!current}>
       {intents.length > 1 && <button type="button" className="egg-guide-back" onClick={() => setCurrentId(null)}>
-        ← {t("eggGuide.back", { defaultValue: "Back" })}
+        ← {t("eggGuide.showOtherOptions", { defaultValue: "Other options" })}
       </button>}
       {current && <h1>{label(current.kind, "title")}</h1>}
       <div className="egg-guide-panel">
-        {assistantOpened && intents.some((intent) => intent.kind === "ask") && <div hidden={current?.kind !== "ask"}>{renderPanel(intents.find((intent) => intent.kind === "ask"))}</div>}
+        {assistantOpened && intents.some((intent) => intent.kind === "ask") && <div hidden={current?.kind !== "ask"}>
+          {renderPanel(intents.find((intent) => intent.kind === "ask"))}
+          {offerGoalStep && goalStep && <button type="button" className="egg-guide-option egg-guide-goal-step is-suggested" onClick={() => setCurrentId(goalStep.id)}>
+            <span className="egg-guide-option-icon" aria-hidden="true">{INTENT_ICONS[goalStep.kind]}</span>
+            <span className="egg-guide-option-text">
+              <strong>{label(goalStep.kind, "title")}</strong>
+              <small>{label(goalStep.kind, "hint")}</small>
+            </span>
+            <em>{t("eggGuide.suggested", { defaultValue: "Suggested" })}</em>
+          </button>}
+        </div>}
         {current && current.kind !== "ask" && renderPanel(current)}
         {current?.kind === "poll" && pendingPollResponse && aiAvailable && !preview && <div className="qr-portal-ai-prompts">
           <p>{t("eggAi.continueAfterVotePrivacy", { defaultValue: "Optional: share your selected answers with Anthropic's AI for a useful next step. They may also be used for your later questions in this conversation." })}</p>

@@ -76,6 +76,9 @@
   },
   "eggAi": {
     "welcome": "Welcome. How can I help?",
+    "introPrompt": "Hi! What can I help you find or do today?",
+    "loadingAssistant": "Getting your guide ready...",
+    "privacySummary": "Messages go to Anthropic's AI. Please don't share sensitive details.",
     "eyebrow": "A little help from Godwit",
     "previewHint": "Live preview: try the same assistant visitors will use. Test messages count toward this Egg's AI allowance.",
     "title": "Need a hand?",
@@ -102,6 +105,13 @@
     "trialAccessPaused": "This Egg is temporarily unavailable because the trial allowance has ended.",
     "feedbackPrompt": "What would you like to focus on?",
     "guidedPromptLabel": "Or choose a quick start",
+    "continueConversation": "Explore a next step, or ask your own question.",
+    "continueAfterVote": "Continue with AI",
+    "continueAfterVotePrivacy": "Optional: share your selected answers with Anthropic's AI for a useful next step. They may also be used for later questions in this conversation.",
+    "continueAfterVoteMessage": "Based on my selected answers, what would be useful next for my visit?",
+    "providerPrivacyHint": "Messages are sent to Anthropic's AI service. Poll choices are shared only if you choose Continue with AI, and may be included in later questions in this conversation.",
+    "assistantUnavailable": "The AI guide is unavailable. You can still use the other Egg options.",
+    "finishConversation": "I'm done — show other options",
     "guidedPrompts": {
       "askQuestion": {
         "label": "Ask about this place",
@@ -402,6 +412,8 @@
     "submittedBody": "Your vote has been recorded.",
     "thanksInline": "Thanks for voting!",
     "alreadyAnsweredInline": "You've already answered this one — thanks!",
+    "closedInline": "This poll is closed.",
+    "submitting": "Submitting...",
     "learnFromGodwit": "Learn from Godwit and see what you can build with feedback.",
     "seeGodwitFeatures": "See Godwit features",
     "viewResults": "View Results",
@@ -1725,6 +1737,9 @@
     "whatNext": "What would you like to do next?",
     "allDone": "You're all set. Thank you!",
     "suggested": "Suggested",
+    "showOtherOptions": "Other options",
+    "optionalOptions": "Choose what is useful to you. Everything is optional.",
+    "backToChat": "Back to the conversation",
     "back": "Back",
     "continueDone": "Done — what's next?",
     "continueSkip": "Skip — show other options"

@@ -3397,6 +3397,7 @@ textarea {
   cursor: pointer;
 }
 .egg-guide-option.is-suggested { border-color: var(--egg-brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--egg-brand) 25%, transparent); }
+.egg-guide-goal-step { margin-top: 12px; }
 .egg-guide-option.is-done { opacity: 0.75; }
 .egg-guide-option-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-soft); font-size: 1.25rem; }
 .egg-guide-option.is-done .egg-guide-option-icon { background: var(--egg-brand); color: var(--egg-brand-ink); font-weight: 800; }
@@ -3454,5 +3455,5 @@ textarea {
 .qr-portal-ai-privacy-note p { margin: 4px 0 0; line-height: 1.45; text-align: left; }
 .egg-guide-link { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 0.92rem; text-decoration: underline; }
 
-.egg-guide-footer { position: sticky; bottom: 0; margin-top: auto; padding: 12px 0 4px; background: linear-gradient(to top, var(--canvas) 70%, transparent); }
+.egg-guide-footer { margin-top: auto; padding: 12px 0 4px; }
 .egg-guide-continue { width: 100%; min-height: 50px; border: 1.5px solid var(--egg-brand); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }

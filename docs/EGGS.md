@@ -5,6 +5,21 @@ Its stable `/qr/<token>` destination can continue to show the same customer
 experience while the business changes the polls, information, and other items
 attached to it.
 
+The visitor language selector also translates inline poll questions and
+configured choices into the selected language using the existing Google Cloud
+Translation service. This does not translate business information cards or
+earlier chat messages. Translation sends the published question and choices,
+not the visitor's selections or free-text answer; votes retain their original
+values. If translation is disabled or fails, the original text is shown with
+a notice. Translations are held only in component memory. Set
+`VITE_ENABLE_TRANSLATION=false` to disable these requests at build time.
+Before or after an AI answer, an available, unfinished configured goal can be suggested
+as an optional next step; a visitor can skip it. The first AI screen includes
+the business welcome, a localized invitation, an optional configured goal
+and a visible notice that messages go to Anthropic. Opening the Egg does not
+send a chat message. A submitted question appears while the assistant responds;
+if the request fails, it returns to the input for retry.
+
 ## Access methods
 
 - **QR:** print or display the QR code from the dashboard. QR links include

@@ -10,6 +10,7 @@ import { getContrastingTextColor, getPollBranding } from "../lib/pollBranding";
 import { dispatchWorkspaceWebhook } from "../lib/webhooks";
 import { isValidEmail } from "../lib/validators";
 import { isValidEggTrialSessionId } from "../lib/eggTrial";
+import { TRANSLATION_ENABLED, translatePollText } from "../lib/pollTranslation";
 import IssueReportForm from "../components/IssueReportForm";
 
 const TRANSLATION_LANGUAGES = [
@@ -23,11 +24,6 @@ const TRANSLATION_LANGUAGES = [
   { value: "ar", label: "العربية" },
   { value: "zh-CN", label: "中文 (简体)" }
 ];
-
-// Kill switch for the official server-side Google Cloud Translation proxy. Set
-// VITE_ENABLE_TRANSLATION=false to hide the language switcher without a code change.
-const TRANSLATION_ENABLED = import.meta.env.VITE_ENABLE_TRANSLATION !== "false";
-const TRANSLATION_TIMEOUT_MS = 5000;
 
 export default function Vote() {
   return <><VisitorPreviewBar /><VoteContent /></>;
@@ -313,44 +309,14 @@ function VoteContent() {
   }
 
   async function translateText(text, targetLanguage) {
-    const normalizedText = String(text ?? "").trim();
-    if (!normalizedText) return "";
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), TRANSLATION_TIMEOUT_MS);
-
-    let response;
     try {
-      response = await fetch(
-        "/api/notify",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ type: "translate", text: normalizedText, targetLanguage }),
-          signal: controller.signal
-        }
-      );
-    } catch (fetchError) {
-      if (fetchError.name === "AbortError") {
+      return await translatePollText(text, targetLanguage);
+    } catch (error) {
+      if (error.code === "TRANSLATION_TIMEOUT") {
         throw new Error(t("vote.translationTimedOut"));
       }
       throw new Error(t("vote.translationUnavailable"));
-    } finally {
-      clearTimeout(timeout);
     }
-
-    if (!response.ok) {
-      throw new Error(t("vote.translationUnavailable"));
-    }
-
-    const data = await response.json();
-    const translated = String(data?.translatedText || "").trim();
-
-    if (!translated) {
-      throw new Error(t("vote.translationUnavailable"));
-    }
-
-    return translated;
   }
 
   const allAnswers = useMemo(

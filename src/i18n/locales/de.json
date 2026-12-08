@@ -1,6 +1,9 @@
 {
   "eggAi": {
     "welcome": "Willkommen. Wie kann ich helfen?",
+    "introPrompt": "Hallo! Was möchten Sie heute erfahren oder unternehmen?",
+    "loadingAssistant": "Ihr Assistent wird vorbereitet...",
+    "privacySummary": "Nachrichten werden an Anthropics KI gesendet. Bitte teilen Sie keine sensiblen Daten.",
     "eyebrow": "Ein wenig Hilfe von Godwit",
     "previewHint": "Interaktive Vorschau: Testen Sie den Assistenten, den Besucher nutzen. Testnachrichten zählen zum KI-Kontingent dieses Eggs.",
     "title": "Wie können wir helfen?",
@@ -23,8 +26,16 @@
     "thinking": "Ich denke nach…",
     "ask": "Fragen",
     "assistantError": "Der Assistent konnte nicht antworten. Versuchen Sie es erneut oder kontaktieren Sie das Unternehmen.",
+    "trialAccessPaused": "Dieses Egg ist vorübergehend nicht verfügbar, weil das Testkontingent aufgebraucht ist.",
     "usageLimit": "Das KI-Kontingent für dieses Egg ist aufgebraucht. Sie können weiterhin die Informationen und Umfragen unten nutzen.",
     "guidedPromptLabel": "Oder wählen Sie einen Einstieg",
+    "continueConversation": "Wählen Sie einen nächsten Schritt oder stellen Sie Ihre eigene Frage.",
+    "continueAfterVote": "Mit KI fortfahren",
+    "continueAfterVotePrivacy": "Optional: Teilen Sie Ihre ausgewählten Antworten mit Anthropics KI für einen hilfreichen nächsten Schritt. Sie können auch bei späteren Fragen in diesem Gespräch verwendet werden.",
+    "continueAfterVoteMessage": "Was wäre aufgrund meiner ausgewählten Antworten ein hilfreicher nächster Schritt für meinen Besuch?",
+    "providerPrivacyHint": "Nachrichten werden an Anthropics KI-Dienst gesendet. Umfrageantworten werden nur geteilt, wenn Sie „Mit KI fortfahren“ wählen, und können bei späteren Fragen in diesem Gespräch verwendet werden.",
+    "assistantUnavailable": "Der KI-Assistent ist nicht verfügbar. Sie können die anderen Egg-Optionen weiterhin nutzen.",
+    "finishConversation": "Fertig — andere Optionen anzeigen",
     "guidedPrompts": {
       "askQuestion": {
         "label": "Fragen zu diesem Ort",
@@ -370,6 +381,10 @@
     "expiredBody": "Eine Abstimmung ist nicht mehr möglich.",
     "submittedTitle": "Danke für Ihre Stimme!",
     "submittedBody": "Ihre Stimme wurde erfasst.",
+    "thanksInline": "Danke für Ihre Antwort!",
+    "alreadyAnsweredInline": "Sie haben bereits geantwortet — vielen Dank!",
+    "closedInline": "Diese Umfrage ist geschlossen.",
+    "submitting": "Wird gesendet...",
     "viewResults": "Ergebnisse ansehen",
     "backToWorkspace": "Zurück zum Dashboard",
     "yourVote": "Ihre Stimme",
@@ -506,6 +521,9 @@
       "notice": "Dies ist ein Vorschlag, kein buchbarer Tarif. Ihr aktuelles Abonnement und die Stripe-Abrechnung bleiben unverändert.",
       "packagesTitle": "Wählen Sie ein Interaktionskontingent",
       "suggested": "Empfohlen",
+      "showOtherOptions": "Weitere Optionen",
+      "optionalOptions": "Wählen Sie, was für Sie hilfreich ist. Alles ist freiwillig.",
+      "backToChat": "Zurück zum Gespräch",
       "tiers": {
         "small": "Klein",
         "standard": "Standard",

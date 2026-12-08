@@ -1,6 +1,9 @@
 {
   "eggAi": {
     "welcome": "Benvenuto. Come posso aiutarti?",
+    "introPrompt": "Ciao! Cosa posso aiutarti a trovare o fare oggi?",
+    "loadingAssistant": "Preparazione dell'assistente...",
+    "privacySummary": "I messaggi vengono inviati all'IA di Anthropic. Non condividere dati sensibili.",
     "eyebrow": "Un piccolo aiuto da Godwit",
     "previewHint": "Anteprima interattiva: prova l'assistente che useranno i visitatori. I messaggi di prova usano il limite AI di questo Egg.",
     "title": "Ti serve una mano?",
@@ -23,8 +26,16 @@
     "thinking": "Sto pensando…",
     "ask": "Chiedi",
     "assistantError": "L'assistente non ha potuto rispondere. Riprova o contatta l'attività.",
+    "trialAccessPaused": "Questo Egg è temporaneamente non disponibile perché il limite di prova è stato raggiunto.",
     "usageLimit": "Il limite AI per questo Egg è stato raggiunto. Puoi comunque usare le informazioni e i sondaggi qui sotto.",
     "guidedPromptLabel": "Oppure scegli da dove iniziare",
+    "continueConversation": "Esplora un prossimo passo o fai una domanda.",
+    "continueAfterVote": "Continua con l'IA",
+    "continueAfterVotePrivacy": "Facoltativo: condividi le risposte selezionate con l'IA di Anthropic per un prossimo passo utile. Potrebbero essere usate anche per le domande successive in questa conversazione.",
+    "continueAfterVoteMessage": "In base alle risposte selezionate, quale potrebbe essere un prossimo passo utile per la mia visita?",
+    "providerPrivacyHint": "I messaggi vengono inviati al servizio IA di Anthropic. Le risposte al sondaggio vengono condivise solo se scegli Continua con l'IA e possono essere incluse nelle domande successive di questa conversazione.",
+    "assistantUnavailable": "La guida IA non è disponibile. Puoi comunque usare le altre opzioni dell'Egg.",
+    "finishConversation": "Ho finito — mostra le altre opzioni",
     "guidedPrompts": {
       "askQuestion": {
         "label": "Chiedi informazioni sul luogo",
@@ -370,6 +381,10 @@
     "expiredBody": "Non è più possibile votare.",
     "submittedTitle": "Grazie per aver votato!",
     "submittedBody": "Il tuo voto è stato registrato.",
+    "thanksInline": "Grazie per la tua risposta!",
+    "alreadyAnsweredInline": "Hai già risposto — grazie!",
+    "closedInline": "Questo sondaggio è chiuso.",
+    "submitting": "Invio in corso...",
     "viewResults": "Vedi i risultati",
     "backToWorkspace": "Torna alla dashboard",
     "yourVote": "Il tuo voto",
@@ -506,6 +521,9 @@
       "notice": "Questa è solo una proposta, non un piano acquistabile. L'abbonamento attuale e la fatturazione Stripe non cambiano.",
       "packagesTitle": "Scegli una quota di interazioni",
       "suggested": "Consigliato",
+      "showOtherOptions": "Altre opzioni",
+      "optionalOptions": "Scegli ciò che ti è utile. È tutto facoltativo.",
+      "backToChat": "Torna alla conversazione",
       "tiers": {
         "small": "Piccolo",
         "standard": "Standard",

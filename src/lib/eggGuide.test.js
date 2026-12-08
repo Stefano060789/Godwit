@@ -18,4 +18,13 @@ describe("egg guide", () => {
     const next = pickNextIntent(intents, [intents[0].id]);
     expect(next?.id).not.toBe(intents[0].id);
   });
+  it("marks only the kinds actually associated with configured goals", () => {
+    const intents = buildGuideIntents({
+      goalKeys: ["feedback"], aiEnabled: true,
+      items: [{ item_type: "poll" }, { item_type: "info" }]
+    });
+    expect(intents.find((intent) => intent.kind === "poll").fromGoal).toBe(true);
+    expect(intents.find((intent) => intent.kind === "ask").fromGoal).toBe(false);
+    expect(intents.find((intent) => intent.kind === "info").fromGoal).toBe(false);
+  });
 });

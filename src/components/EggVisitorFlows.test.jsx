@@ -84,7 +84,7 @@ describe("Egg visitor interactions", () => {
     await render(EggGuide, { token: "example-egg", menu, goalKeys: ["preferences"] });
     expect(host.querySelector('[role="alert"]').textContent).toContain("AI guide is unavailable");
     expect(logging).toHaveBeenCalled();
-    await click(button("Back"));
+    await click(button("Other options"));
     expect(button("Ask a question")).toBeTruthy();
   });
 
@@ -99,8 +99,9 @@ describe("Egg visitor interactions", () => {
       }, error: null })
     }));
     let chats = 0;
-    const fetchMock = vi.fn(async (_url, options) => {
+    const fetchMock = vi.fn(async (url, options) => {
       const body = JSON.parse(options.body);
+      if (url === "/api/notify") return json({ translatedText: body.text });
       if (body.action === "config") return json({ enabled: true, goalKeys: ["preferences"], feedbackTopics: [] });
       chats++;
       return json(chats === 1 ? {
@@ -138,7 +139,8 @@ describe("Egg visitor interactions", () => {
     expect(button("Continue with AI")).toBeTruthy();
     expect(host.querySelector('[role="progressbar"]')).toBeNull();
     await click(button("Continue with AI"));
-    expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body).pollResponse).toEqual({ pollId: 91, answers: ["One", "Two"] });
+    const chatCalls = () => fetchMock.mock.calls.filter(([, options]) => JSON.parse(options.body).action === "chat");
+    expect(JSON.parse(chatCalls().at(-1)[1].body).pollResponse).toEqual({ pollId: 91, answers: ["One", "Two"] });
     expect(chats).toBe(2);
     expect(host.querySelectorAll('input[type="radio"]')).toHaveLength(3);
     await click(host.querySelectorAll('input[type="radio"]')[0]);
@@ -146,7 +148,7 @@ describe("Egg visitor interactions", () => {
     expect(host.querySelectorAll('input[type="radio"]:checked')).toHaveLength(1);
     await click(button("Explore event details"));
     expect(chats).toBe(3);
-    expect(JSON.parse(fetchMock.mock.calls.at(-1)[1].body).sharedPollResponses).toEqual([{ pollId: 91, answers: ["One", "Two"] }]);
+    expect(JSON.parse(chatCalls().at(-1)[1].body).sharedPollResponses).toEqual([{ pollId: 91, answers: ["One", "Two"] }]);
     await click(button("I'm done"));
     expect(host.textContent).toContain("Everything is optional");
   });
@@ -155,12 +157,16 @@ describe("Egg visitor interactions", () => {
     const clock = vi.spyOn(Date, "now").mockReturnValue(0);
     supabase.from.mockReturnValue({ insert: vi.fn().mockResolvedValue({ error: null }) });
     supabase.rpc.mockReturnValue({ single: async () => ({ data: { question: "What interests you?", answers: ["Art", "Music"], multiple_choice: false }, error: null }) });
-    const fetchMock = vi.fn(async (_url, options) => JSON.parse(options.body).action === "config"
-      ? json({ enabled: true, goalKeys: ["feedback"], feedbackTopics: [] })
-      : json({ answer: "Here is the supplied artist story.", followUps: [{ label: "Explore the story", message: "Tell me more about the artist." }] }));
+    const fetchMock = vi.fn(async (url, options) => {
+      const body = JSON.parse(options.body);
+      if (url === "/api/notify") return json({ translatedText: body.text });
+      return body.action === "config"
+        ? json({ enabled: true, goalKeys: ["feedback"], feedbackTopics: [] })
+        : json({ answer: "Here is the supplied artist story.", followUps: [{ label: "Explore the story", message: "Tell me more about the artist." }] });
+    });
     vi.stubGlobal("fetch", fetchMock);
     await render(EggGuide, { token: "example-egg", menu: { ...menu, items: [{ item_id: 9, item_type: "poll", poll_id: 101, campaign_id: 42, trial_session_id: sessionId }] }, goalKeys: ["feedback"] });
-        await click(button("Back"));
+    await click(button("Other options"));
     await click(button("Give quick feedback"));
     await click(host.querySelector('input[type="radio"]'));
     clock.mockReturnValue(1000);
@@ -172,6 +178,69 @@ describe("Egg visitor interactions", () => {
     expect(JSON.parse(chatCalls()[0][1].body).pollResponse).toEqual({ pollId: 101, answers: ["Art"] });
     expect(button("Explore the story")).toBeTruthy();
     expect(host.textContent).not.toContain("seeGodwitFeatures");
+  });
+  it("offers the configured goal after answering and respects skipping it", async () => {
+    supabase.rpc.mockReturnValue({ single: async () => ({ data: { question: "Preference?", answers: ["One", "Two"] }, error: null }) });
+    vi.stubGlobal("fetch", vi.fn(async (url, options) => {
+      const body = JSON.parse(options.body);
+      if (url === "/api/notify") return json({ translatedText: body.text });
+      return body.action === "config" ? json({ enabled: true, goalKeys: ["feedback"] }) : json({ answer: "Here is the answer." });
+    }));
+    await render(EggGuide, { token: "example-egg", menu: { ...menu, items: [{ item_id: 9, item_type: "poll", poll_id: 101, campaign_id: 42 }] }, goalKeys: ["feedback"] });
+    expect(button("Give quick feedback")).toBeTruthy();
+    await fill(host.querySelector("#egg-ai-question"), "Tell me about this place.");
+    await submit(host.querySelector(".qr-portal-ai-form"));
+    expect(button("Give quick feedback")).toBeTruthy();
+    await click(button("Give quick feedback"));
+    expect(host.textContent).toContain("Preference?");
+    await click(button("Back to the conversation"));
+    expect(button("Give quick feedback")).toBeFalsy();
+  });
+  it("uses the loaded settings and offers a goal without starting an AI request", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    await render(EggGuide, {
+      token: "example-egg",
+      menu: {
+        ...menu,
+        portalMessage: "Welcome to our hotel.",
+        aiConfig: { enabled: true, goalKeys: ["feedback"], feedbackTopics: [] },
+        items: [{ item_id: 9, item_type: "poll", poll_id: 101, campaign_id: 42 }]
+      },
+      goalKeys: ["feedback"]
+    });
+    expect(host.textContent).toContain("Welcome to our hotel.");
+    expect(host.textContent).toContain("What can I help you find or do today?");
+    expect(host.textContent).toContain("Messages go to Anthropic's AI");
+    expect(button("Give quick feedback")).toBeTruthy();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("shows a sent question immediately and restores it without duplication after failure", async () => {
+    const logging = vi.spyOn(console, "error").mockImplementation(() => {});
+    let finishRequest;
+    const fetchMock = vi.fn((_url, options) => {
+      const body = JSON.parse(options.body);
+      if (body.action === "config") return Promise.resolve(json({ enabled: true, goalKeys: [] }));
+      if (!finishRequest) return new Promise((resolve) => { finishRequest = resolve; });
+      return Promise.resolve(json({ answer: "The restaurant serves regional food." }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await render(EggGuide, { token: "example-egg", menu, goalKeys: [] });
+    await fill(host.querySelector("#egg-ai-question"), "What can I eat here?");
+    await submit(host.querySelector(".qr-portal-ai-form"));
+    expect(host.querySelector(".qr-portal-ai-message.is-user").textContent).toContain("What can I eat here?");
+    expect(host.querySelector("#egg-ai-question").disabled).toBe(true);
+    await act(async () => finishRequest(json({}, 503)));
+    expect(host.querySelector(".qr-portal-ai-message.is-user")).toBeNull();
+    expect(host.querySelector("#egg-ai-question").value).toBe("What can I eat here?");
+    expect(host.querySelector('[role="alert"]').textContent).toContain("couldn't respond");
+    await submit(host.querySelector(".qr-portal-ai-form"));
+    expect(host.querySelectorAll(".qr-portal-ai-message.is-user")).toHaveLength(1);
+    expect(host.textContent).toContain("The restaurant serves regional food.");
+    const chatCalls = fetchMock.mock.calls.filter(([, options]) => JSON.parse(options.body).action === "chat");
+    expect(JSON.parse(chatCalls[1][1].body).history).toEqual([]);
+    expect(logging).toHaveBeenCalled();
   });
   it("opens private feedback without AI and completes it only after submission succeeds", async () => {
     supabase.rpc.mockResolvedValueOnce({ data: false, error: { message: "Synthetic storage failure" } })
@@ -235,7 +304,7 @@ describe("Egg visitor interactions", () => {
     await click(suggestion);
     expect(host.textContent).toContain("Today's supplied menu");
     expect(host.querySelector("#egg-ai-question").closest("[hidden]")).not.toBeNull();
-    await click(button("Back"));
+    await click(button("Other options"));
     await click(button("Ask a question"));
     expect(host.textContent).toContain("We open at 17:00");
   });
@@ -256,7 +325,7 @@ describe("Egg visitor interactions", () => {
     await submit(host.querySelector(".qr-portal-ai-form"));
     await click(host.querySelector('a[href="#egg-option-8"]'));
     expect(host.textContent).toContain("A supplied offer");
-    await click(button("Back"));
+    await click(button("Other options"));
     await click(button("Ask a question"));
     await fill(host.querySelector("#egg-ai-question"), "There is a problem");
     await submit(host.querySelector(".qr-portal-ai-form"));

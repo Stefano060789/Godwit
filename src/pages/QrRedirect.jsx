@@ -106,6 +106,7 @@ function QrRedirectContent() {
         : (items || []).filter((item) => item.item_type !== "donation");
       const sessionItems = visibleItems.map((item) => ({ ...item, trial_session_id: trialSessionId }));
       let eggAiEnabled = false;
+      let aiConfig = null;
       try {
         const aiConfigResponse = await fetch("/api/egg-ai", {
           method: "POST",
@@ -113,7 +114,7 @@ function QrRedirectContent() {
           body: JSON.stringify({ action: "config", token })
         });
         if (!aiConfigResponse.ok) throw new Error(`Egg AI settings request failed (${aiConfigResponse.status}).`);
-        const aiConfig = await aiConfigResponse.json();
+        aiConfig = await aiConfigResponse.json();
         eggAiEnabled = aiConfig.enabled === true;
         if (Array.isArray(aiConfig.goalKeys)) setGuideGoalKeys(aiConfig.goalKeys);
       } catch (aiConfigError) {
@@ -150,6 +151,7 @@ function QrRedirectContent() {
           items: sessionItems,
           branding,
           trialSessionId,
+          aiConfig,
           aiEnabled: eggAiEnabled && !isPreview,
           aiPreview: eggAiEnabled && isPreview
         });
@@ -185,6 +187,7 @@ function QrRedirectContent() {
             }],
             branding,
             trialSessionId,
+            aiConfig,
             aiEnabled: eggAiEnabled && !isPreview,
             aiPreview: eggAiEnabled && isPreview
           });
@@ -200,6 +203,7 @@ function QrRedirectContent() {
           items: [],
           branding: getPollBranding(null),
           trialSessionId,
+          aiConfig,
           aiEnabled: !isPreview,
           aiPreview: isPreview
         });

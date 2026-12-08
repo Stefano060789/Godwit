@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "../lib/supabase";
 import { isPollClosed } from "../lib/pollMeta";
 import { getContrastingTextColor } from "../lib/pollBranding";
+import { TRANSLATION_ENABLED, translatePollText } from "../lib/pollTranslation";
 
 export function hasOptionalPollExtras(poll) {
   return Boolean(poll.allow_organizer_messages === true
@@ -16,7 +17,7 @@ export function hasOptionalPollExtras(poll) {
 // answer options are shown open, right there, so a voter can answer without clicking through to
 // a separate page. Optional follow-up features remain available on the full poll when configured.
 export default function InlinePollVote({ item, branding, preview = false, onSubmitted, showGodwitLink = true }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [poll, setPoll] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState([]);
@@ -25,6 +26,8 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
   const [submitted, setSubmitted] = useState(false);
   const [duplicate, setDuplicate] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [translation, setTranslation] = useState(null);
+  const translations = useRef(new Map());
   const pageOpenedAtRef = useRef(Date.now());
 
   useEffect(() => {
@@ -46,6 +49,36 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
       cancelled = true;
     };
   }, [item.poll_id]);
+
+  const language = i18n.resolvedLanguage || i18n.language || "en";
+  const translationKey = poll && Array.isArray(poll.answers)
+    ? JSON.stringify([poll.question, poll.answers, language])
+    : "";
+  useEffect(() => {
+    if (!translationKey || !TRANSLATION_ENABLED) return;
+    const cached = translations.current.get(translationKey);
+    if (cached) {
+      setTranslation(cached);
+      return;
+    }
+
+    const controller = new AbortController();
+    const [question, answers, targetLanguage] = JSON.parse(translationKey);
+    Promise.all([question, ...answers].map((text) => translatePollText(text, targetLanguage, controller.signal)))
+      .then(([translatedQuestion, ...translatedAnswers]) => {
+        if (controller.signal.aborted) return;
+        const result = { key: translationKey, question: translatedQuestion, answers: translatedAnswers };
+        translations.current.set(translationKey, result);
+        setTranslation(result);
+      })
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        controller.abort();
+        console.error("Unable to translate poll content:", error);
+        setTranslation({ key: translationKey, error: true });
+      });
+    return () => controller.abort();
+  }, [translationKey]);
 
   const isMultiple = Boolean(poll?.multiple_choice ?? poll?.allow_multiple);
 
@@ -103,19 +136,28 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
 
   if (loading) {
     return (
-      <div className="qr-portal-menu-item qr-portal-menu-poll">
-        <span className="qr-portal-menu-item-title">{item.poll_question}</span>
+      <div className="qr-portal-menu-item qr-portal-menu-poll" role="status">
+        {t("vote.loading")}
       </div>
     );
   }
 
   if (!poll || !Array.isArray(poll.answers)) return null;
 
+  const translationPending = TRANSLATION_ENABLED && translation?.key !== translationKey;
+  if (translationPending) {
+    return <div className="qr-portal-menu-item qr-portal-menu-poll" role="status">{t("vote.translating")}</div>;
+  }
+  const translationFailed = !TRANSLATION_ENABLED || translation?.error;
+  const question = translationFailed ? poll.question : translation.question;
+  const notice = translationFailed && <p role="status" className="qr-portal-poll-error">{t("vote.translationUnavailable", { defaultValue: "Translation is unavailable right now. Showing the original text instead." })}</p>;
+
   if (isPollClosed(poll)) {
     return (
       <div className="qr-portal-menu-item qr-portal-menu-poll" style={{ borderColor: branding.primaryColor }}>
-        <span className="qr-portal-menu-item-title">{poll.question}</span>
-        <p className="qr-portal-poll-closed">This poll is closed.</p>
+        <span className="qr-portal-menu-item-title">{question}</span>
+        {notice}
+        <p className="qr-portal-poll-closed">{t("vote.closedInline", { defaultValue: "This poll is closed." })}</p>
       </div>
     );
   }
@@ -123,7 +165,8 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
   if (submitted) {
     return (
       <div className="qr-portal-menu-item qr-portal-menu-poll qr-portal-poll-done" style={{ borderColor: branding.primaryColor }}>
-        <span className="qr-portal-menu-item-title">{poll.question}</span>
+        <span className="qr-portal-menu-item-title">{question}</span>
+        {notice}
         <p className="qr-portal-poll-thanks">{duplicate ? t("vote.alreadyAnsweredInline") : t("vote.thanksInline")}</p>
         {showGodwitLink && <div className="qr-portal-learn">
           <p>{t("vote.learnFromGodwit")}</p>
@@ -137,12 +180,13 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
 
   return (
     <div className="qr-portal-menu-item qr-portal-menu-poll" style={{ borderColor: branding.primaryColor }}>
-      <span className="qr-portal-menu-item-title">{poll.question}</span>
+      <span className="qr-portal-menu-item-title">{question}</span>
+      {notice}
       <p className="qr-portal-menu-item-body">{isMultiple
-        ? t("vote.selectMultiple", { defaultValue: "Choose all the answers that apply." })
-        : t("vote.selectOne", { defaultValue: "Choose one answer." })}</p>
+        ? t("vote.chooseMultiple")
+        : t("vote.chooseOne")}</p>
       <div className="qr-portal-poll-answers">
-        {poll.answers.map((answer) => (
+        {poll.answers.map((answer, index) => (
           <label key={answer} className="qr-portal-poll-answer">
             <input
               type={isMultiple ? "checkbox" : "radio"}
@@ -150,7 +194,7 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
               checked={selected.includes(answer)}
               onChange={() => toggleAnswer(answer)}
             />
-            <span>{answer}</span>
+            <span>{translationFailed ? answer : translation.answers[index]}</span>
           </label>
         ))}
       </div>
@@ -159,7 +203,7 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
           type="text"
           value={freeText}
           onChange={(event) => setFreeText(event.target.value)}
-          placeholder="Or type your own answer"
+          placeholder={t("vote.typeYourAnswer")}
           maxLength={200}
           className="qr-portal-poll-freetext"
         />
@@ -171,7 +215,7 @@ export default function InlinePollVote({ item, branding, preview = false, onSubm
         className="qr-portal-menu-item-cta qr-portal-poll-submit"
         style={{ backgroundColor: branding.primaryColor, color: getContrastingTextColor(branding.primaryColor) }}
       >
-        {submitting ? "Submitting…" : "Submit"}
+        {submitting ? t("vote.submitting", { defaultValue: "Submitting..." }) : t("vote.submitVote")}
       </button>
       {submitError && <p className="qr-portal-poll-error" role="alert">{submitError}</p>}
       {hasOptionalPollExtras(poll) && (

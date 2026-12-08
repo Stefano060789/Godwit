@@ -42,15 +42,19 @@ export function buildGuideIntents({ goalKeys = [], items = [], aiEnabled = false
     donate: donations.length ? donations : null
   };
   const order = [];
+  const goalKinds = new Set();
   for (const goal of goalKeys.map(normalizeGoalKey)) {
-    for (const kind of GOAL_INTENTS[goal] || []) if (!order.includes(kind)) order.push(kind);
+    for (const kind of GOAL_INTENTS[goal] || []) {
+      goalKinds.add(kind);
+      if (!order.includes(kind)) order.push(kind);
+    }
   }
   for (const kind of ["ask", "poll", "info", "offer", "donate", "report"]) {
     if (!order.includes(kind)) order.push(kind);
   }
   return order
     .filter((kind) => available[kind])
-    .map((kind) => ({ id: kind, kind, items: available[kind], fromGoal: order.indexOf(kind) < goalKeys.length * 2 }));
+    .map((kind) => ({ id: kind, kind, items: available[kind], fromGoal: goalKinds.has(kind) }));
 }
 
 export function pickNextIntent(intents, doneIds) {

@@ -60,13 +60,14 @@ function createSessionId() {
   }
 }
 
-export default function EggAiAssistant({ token, campaignId, trialSessionId, branding, preview = false, initiallyExpanded = true, greeting, onAnswered, onFinished, onSelectOption, showPrivateFeedback = true, initialPollResponse, onContinuationStarted }) {
+export default function EggAiAssistant({ token, campaignId, trialSessionId, branding, preview = false, initiallyExpanded = true, initialConfig, greeting, onAnswered, onFinished, onSelectOption, showPrivateFeedback = true, initialPollResponse, onContinuationStarted }) {
   const { t, i18n } = useTranslation("translation", { keyPrefix: "eggAi" });
-  const [enabled, setEnabled] = useState(preview);
+  const [enabled, setEnabled] = useState(initialConfig ? initialConfig.enabled === true : preview);
   const [expanded, setExpanded] = useState(initiallyExpanded);
   const [messages, setMessages] = useState([]);
-  const [feedbackTopics, setFeedbackTopics] = useState([]);
-  const [goalKeys, setGoalKeys] = useState([]);
+  const [feedbackTopics, setFeedbackTopics] = useState(Array.isArray(initialConfig?.feedbackTopics) ? initialConfig.feedbackTopics : []);
+  const [goalKeys, setGoalKeys] = useState(Array.isArray(initialConfig?.goalKeys) ? initialConfig.goalKeys : []);
+  const [loadingConfig, setLoadingConfig] = useState(!initialConfig && !preview);
   const [input, setInput] = useState("");
   const [sessionId] = useState(createSessionId);
   const [sending, setSending] = useState(false);
@@ -77,6 +78,7 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
   const consumedResponse = useRef(null);
 
   useEffect(() => {
+    if (initialConfig) return;
     let cancelled = false;
     fetch("/api/egg-ai", {
       method: "POST",
@@ -98,9 +100,10 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
       .catch((loadError) => {
         console.error("Unable to load Egg AI settings:", loadError);
         if (!cancelled) setError(t("assistantUnavailable", { defaultValue: "The AI guide is unavailable. You can still use the other Egg options." }));
-      });
+      })
+      .finally(() => { if (!cancelled) setLoadingConfig(false); });
     return () => { cancelled = true; };
-  }, [token]);
+  }, [token, initialConfig]);
 
   async function sendMessage(messageText, pollResponse = null) {
     const message = messageText.trim();
@@ -108,6 +111,9 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
     setSending(true);
     setError("");
     setInput("");
+    const userMessage = { role: "user", content: message };
+    setMessages((current) => [...current, userMessage]);
+    let errorMessage = t("assistantError");
     try {
       const headers = { "Content-Type": "application/json" };
       if (preview) {
@@ -134,18 +140,19 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
       });
       const result = await response.json();
       if (!response.ok) {
-        throw new Error(response.status === 429
+        errorMessage = response.status === 429
           ? t("usageLimit")
           : response.status === 403
             ? t("trialAccessPaused", { defaultValue: "This Egg is temporarily unavailable because the trial allowance has ended." })
-            : t("assistantError"));
+            : t("assistantError");
+        throw new Error(`Egg AI response failed (${response.status}).`);
       }
+      if (typeof result.answer !== "string" || !result.answer.trim()) throw new Error(t("assistantError"));
       const poll = result.poll && Number.isSafeInteger(Number(result.poll.id)) && Array.isArray(result.poll.answers)
         ? { id: Number(result.poll.id), campaignId, question: result.poll.question, answers: result.poll.answers }
         : null;
       setMessages((current) => [
         ...current,
-        { role: "user", content: message },
         {
           role: "assistant",
           content: result.answer,
@@ -161,11 +168,13 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
         ...current.filter((entry) => entry.pollId !== pollResponse.pollId),
         { pollId: pollResponse.pollId, answers: pollResponse.answers }
       ].slice(-3));
-      onAnswered?.();
+      onAnswered?.({ hasAction: Boolean(poll || result.suggestions?.length) });
     } catch (sendError) {
+      console.error("Egg AI request failed:", sendError);
+      setMessages((current) => current.filter((entry) => entry !== userMessage));
       setInput(message);
       setRetryPollResponse(pollResponse);
-      setError(sendError.message || t("assistantError"));
+      setError(errorMessage);
     } finally {
       setSending(false);
     }
@@ -187,7 +196,9 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
     return `#egg-option-${encodeURIComponent(suggestion.id)}`;
   }
 
-  if (!enabled) return error ? <p role="alert" className="qr-portal-ai-error">{error}</p> : null;
+  if (!enabled) return loadingConfig
+    ? <p role="status" className="qr-portal-ai-status">{t("loadingAssistant", { defaultValue: "Getting your guide ready..." })}</p>
+    : error ? <p role="alert" className="qr-portal-ai-error">{error}</p> : null;
   const guidedPrompts = buildGuidedPrompts(goalKeys, feedbackTopics, t);
   return (
     <section className="qr-portal-menu-item qr-portal-ai-assistant" aria-label="AI business assistant">
@@ -204,10 +215,17 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
       {expanded && (
         <div className="qr-portal-ai-content">
           {preview && <p className="qr-portal-ai-preview-note">{t("previewHint")}</p>}
+          <details className="qr-portal-ai-privacy-note">
+            <summary>{t("privacySummary", { defaultValue: "Messages go to Anthropic's AI. Please don't share sensitive details." })}</summary>
+            <p>{t("privacyHint")}{" "}{t("providerPrivacyHint", { defaultValue: "Messages are sent to Anthropic's AI service. Poll choices are shared only if you choose Continue with AI, and may be included in later questions in this conversation." })}</p>
+          </details>
           <div className="qr-portal-ai-messages" aria-live="polite">
-            {greeting && messages.length === 0 && <div className="qr-portal-ai-message is-assistant">
+            {messages.length === 0 && <div className="qr-portal-ai-message is-assistant">
               <strong>{t("assistant")}</strong>
-              <div className="qr-portal-ai-message-content"><ReactMarkdown components={markdownComponents}>{greeting}</ReactMarkdown></div>
+              <div className="qr-portal-ai-message-content">
+                {greeting && <ReactMarkdown components={markdownComponents}>{greeting}</ReactMarkdown>}
+                <p>{t("introPrompt", { defaultValue: "Hi! What can I help you find or do today?" })}</p>
+              </div>
             </div>}
             {messages.map((message, index) => (
               <div key={`${message.role}-${index}`}>
@@ -299,6 +317,7 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
               maxLength={600}
               value={input}
               onChange={(event) => setInput(event.target.value)}
+              disabled={sending}
               placeholder={t("questionPlaceholder")}
               className="qr-portal-ai-input"
             />
@@ -308,10 +327,6 @@ export default function EggAiAssistant({ token, campaignId, trialSessionId, bran
               </button>
             </div>
           </form>
-          <details className="qr-portal-ai-privacy-note">
-            <summary>{t("privacyShort", { defaultValue: "Please don't share sensitive details" })}</summary>
-            <p>{t("privacyHint")}{" "}{t("providerPrivacyHint", { defaultValue: "Messages are sent to Anthropic's AI service. Poll choices are shared only if you choose Continue with AI, and may be included in later questions in this conversation." })}</p>
-          </details>
           {error && <p role="alert" className="qr-portal-ai-error">{error}</p>}
           {onFinished && messages.length > 0 && <button type="button" className="egg-guide-back" disabled={sending} onClick={onFinished}>
             {t("finishConversation", { defaultValue: "I'm done — show other options" })}
