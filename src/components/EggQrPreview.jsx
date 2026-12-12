@@ -1,22 +1,26 @@
 import { useEffect, useState } from "react";
 import { loadEggQrArtwork, EGG_PRINT_FORMATS, eggPrintDimensions } from "../lib/eggQrPrint";
 
-export default function EggQrPreview({ url, format, onFormatChange, t }) {
+export default function EggQrPreview({ url, format, onFormatChange, t, branding = null }) {
   const [artwork, setArtwork] = useState("");
   const [error, setError] = useState("");
   const caption = t("admin.engagement.campaigns.scanToView");
+  const brandName = branding?.brandName || "";
+  const logoUrl = branding?.logoUrl || "";
+  const primaryColor = branding?.primaryColor || "";
+  const accentColor = branding?.accentColor || "";
   useEffect(() => {
     let cancelled = false;
     setArtwork("");
     setError("");
-    loadEggQrArtwork(url, caption)
+    loadEggQrArtwork(url, caption, { brandName, logoUrl, primaryColor, accentColor })
       .then(value => { if (!cancelled) setArtwork(value); })
       .catch(cause => {
         console.error("Unable to preview Egg QR", cause);
         if (!cancelled) setError(t("admin.engagement.campaigns.qrLoadError"));
       });
     return () => { cancelled = true; };
-  }, [url, caption, t]);
+  }, [url, caption, t, brandName, logoUrl, primaryColor, accentColor]);
   const paper = eggPrintDimensions(format);
   return <div className="egg-print-proposal">
     <div className="egg-print-artwork">

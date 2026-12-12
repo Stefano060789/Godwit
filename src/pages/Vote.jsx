@@ -6,7 +6,7 @@ import VisitorPreviewBar from "../components/VisitorPreviewBar";
 import { supabase } from "../lib/supabase";
 import { isRestrictedTopic } from "../lib/restrictedContent";
 import { readPollMeta, isPollClosed } from "../lib/pollMeta";
-import { getContrastingTextColor, getPollBranding } from "../lib/pollBranding";
+import { getContrastingTextColor, resolveVisitorBranding } from "../lib/pollBranding";
 import { dispatchWorkspaceWebhook } from "../lib/webhooks";
 import { isValidEmail } from "../lib/validators";
 import { isValidEggTrialSessionId } from "../lib/eggTrial";
@@ -35,6 +35,7 @@ function VoteContent() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [poll, setPoll] = useState(null);
+  const [workspaceBranding, setWorkspaceBranding] = useState(null);
   const [loading, setLoading] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState([]);
@@ -98,6 +99,18 @@ function VoteContent() {
       }
 
       setPoll(data);
+
+      // Workspace branding is the fallback when the poll itself has no branding.
+      try {
+        const { data: branding, error: brandingError } = await supabase
+          .rpc("get_public_workspace_branding_by_poll", { target_poll_id: Number(pollId) })
+          .maybeSingle();
+        if (brandingError) console.debug("Workspace branding unavailable:", brandingError.message);
+        setWorkspaceBranding(branding || null);
+      } catch (brandingError) {
+        console.debug("Workspace branding unavailable:", brandingError);
+      }
+
       await loadUserAnswers(pollId);
       setLoading(false);
     }
@@ -329,7 +342,7 @@ function VoteContent() {
       ),
     [poll?.answers, userAnswers]
   );
-  const branding = getPollBranding(poll ?? {});
+  const branding = resolveVisitorBranding(poll ?? {}, workspaceBranding);
   const questionForDisplay = translationLanguage === "original"
     ? (poll?.question ?? "")
     : translatedQuestion || (poll?.question ?? "");
@@ -394,7 +407,7 @@ function VoteContent() {
             {t("vote.alreadyVotedBody")}
           </p>
         </div>
-        {validCampaignId && <div className="mx-auto max-w-xl px-5 pb-6"><IssueReportForm campaignId={validCampaignId} branding={getPollBranding(poll ?? {})} /></div>}
+        {validCampaignId && <div className="mx-auto max-w-xl px-5 pb-6"><IssueReportForm campaignId={validCampaignId} branding={branding} /></div>}
       </Layout>
     );
   }

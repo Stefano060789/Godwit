@@ -3365,7 +3365,7 @@ textarea {
   width: min(100%, 520px);
   margin: 0 auto;
   padding: 16px 16px max(20px, env(safe-area-inset-bottom));
-  background: var(--canvas);
+  background: var(--egg-bg-surface, var(--canvas));
   color: var(--ink);
 }
 
@@ -3457,3 +3457,24 @@ textarea {
 
 .egg-guide-footer { margin-top: auto; padding: 12px 0 4px; }
 .egg-guide-continue { width: 100%; min-height: 50px; border: 1.5px solid var(--egg-brand); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+
+.business-data-form { display: grid; gap: 12px; margin-top: 16px; }
+.business-data-form label { display: grid; gap: 6px; font-weight: 600; }
+.business-data-form input[type="url"], .business-data-form input[type="text"], .business-data-form textarea { min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.business-data-form input[type="color"] { width: 60px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.business-data-form button.goal-button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.business-data-form button.goal-button:hover:not(:disabled) { background: var(--surface-soft); }
+.business-data-form button.goal-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.business-data-message { margin: 8px 0 0; font-size: 0.9rem; }
+.business-data-message[role="alert"] { color: var(--danger); }
+.business-data-message:not([role="alert"]) { color: var(--teal); }
+.business-data-discovered-branding { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+.business-data-discovered-preview { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.business-data-discovered-colors { display: flex; gap: 8px; }
+.color-swatch { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+.business-data-source { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.business-data-source strong { color: var(--ink); }
+.business-data-source p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.business-data-source-count { font-size: 0.85rem; color: var(--muted); }
+.business-data-title { margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.2; }
+.business-data-description { margin-top: 8px; color: var(--muted); }

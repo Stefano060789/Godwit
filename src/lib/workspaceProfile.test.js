@@ -10,10 +10,10 @@ vi.mock("./supabase", () => ({
   supabase: { from }
 }));
 
-import { saveWorkspaceBusinessType } from "./workspaceProfile";
+import { saveWorkspaceBranding, saveWorkspaceBusinessType } from "./workspaceProfile";
 
 beforeEach(() => {
-  vi.clearAllMocks();
+  vi.resetAllMocks();
   eq.mockResolvedValue({ error: null });
   update.mockReturnValue({ eq });
   from.mockReturnValue({ update });
@@ -21,6 +21,24 @@ beforeEach(() => {
   vi.stubGlobal("localStorage", {
     getItem: (key) => values.get(key) || null,
     setItem: (key, value) => values.set(key, value)
+  });
+});
+
+describe("workspace branding persistence", () => {
+    it("updates only branding fields and requires a returned workspace", async () => {
+      const maybeSingle = vi.fn().mockResolvedValue({ data: { id: "workspace-id" }, error: null });
+      eq.mockReturnValue({ select: () => ({ maybeSingle }) });
+      const branding = { logoUrl: "https://example.com/logo.png", primaryColor: "#123456", accentColor: "#abcdef" };
+      await expect(saveWorkspaceBranding("workspace-id", branding)).resolves.toEqual(branding);
+      expect(update).toHaveBeenCalledWith({ logo_url: branding.logoUrl, primary_color: branding.primaryColor, accent_color: branding.accentColor });
+    });
+
+    it("reports denied updates and invalid logos instead of pretending they were saved", async () => {
+      eq.mockReturnValue({ select: () => ({ maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }) }) });
+      await expect(saveWorkspaceBranding("workspace-id", { logoUrl: "", primaryColor: "#123456", accentColor: "#abcdef" }))
+        .rejects.toThrow("workspace update not permitted");
+      await expect(saveWorkspaceBranding("workspace-id", { logoUrl: "http://example.com/logo.png", primaryColor: "#123456", accentColor: "#abcdef" }))
+        .rejects.toThrow("public HTTPS");
   });
 });
 

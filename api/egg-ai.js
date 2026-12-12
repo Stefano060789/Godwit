@@ -389,7 +389,7 @@ async function handleImportWorkspaceWebsite(request, response) {
     return response.status(409).json({ error: "This workspace can have at most 8 shared information sources. Remove one before adding another." });
   }
   const websiteContext = isUpload
-    ? { status: "found", text: extractWebsiteText(html), sourceUrl: websiteUrl }
+    ? { status: "found", text: extractWebsiteText(html), sourceUrl: websiteUrl, branding: { logoUrl: null, primaryColor: null, accentColor: null } }
     : await getPublicBusinessWebsiteContext(websiteUrl);
   if (websiteContext.status !== "found" || !websiteContext.text) {
     return response.status(422).json({
@@ -414,7 +414,7 @@ async function handleImportWorkspaceWebsite(request, response) {
       content: websiteContext.text.slice(0, 6000)
     }
   });
-  return response.status(201).json({ source: sources[0] });
+  return response.status(201).json({ source: sources[0], branding: websiteContext.branding });
 }
 
 async function handleConfig(token, response) {

@@ -95,19 +95,19 @@ describe("business data", () => {
 
   it("uses the current session to import a workspace website", async () => {
     supabase.auth.getSession.mockResolvedValue({ data: { session: { access_token: "token" } }, error: null });
-    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ source: { id: 1 } }), { status: 201 }));
+    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ source: { id: 1 }, branding: { logoUrl: null, primaryColor: null, accentColor: null } }), { status: 201 }));
     vi.stubGlobal("fetch", fetch);
-    await expect(importBusinessWebsite("workspace", " https://example.com ")).resolves.toEqual({ id: 1 });
+    await expect(importBusinessWebsite("workspace", " https://example.com ")).resolves.toEqual({ source: { id: 1 }, branding: { logoUrl: null, primaryColor: null, accentColor: null } });
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ action: "import-workspace-website", workspaceId: "workspace", websiteUrl: "https://example.com" });
     expect(fetch.mock.calls[0][1].headers.Authorization).toBe("Bearer token");
   });
 
   it("uploads a saved HTML page with the current session", async () => {
     supabase.auth.getSession.mockResolvedValue({ data: { session: { access_token: "token" } }, error: null });
-    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ source: { id: 2 } }), { status: 201 }));
+    const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ source: { id: 2 }, branding: { logoUrl: null, primaryColor: null, accentColor: null } }), { status: 201 }));
     vi.stubGlobal("fetch", fetch);
     const file = { name: "page.html", size: 31, text: vi.fn().mockResolvedValue("<html><body>Open daily</body></html>") };
-    await expect(uploadBusinessWebsite("workspace", " https://example.com ", file)).resolves.toEqual({ id: 2 });
+    await expect(uploadBusinessWebsite("workspace", " https://example.com ", file)).resolves.toEqual({ source: { id: 2 }, branding: { logoUrl: null, primaryColor: null, accentColor: null } });
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({
       action: "upload-workspace-website", workspaceId: "workspace", websiteUrl: "https://example.com",
       html: "<html><body>Open daily</body></html>"

@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import { isBusinessType } from "./personas";
+import { safeBusinessUrl } from "./businessLinks";
 
 const PROFILE_STORAGE_KEY = "ivote_workspace_profile";
 
@@ -169,6 +170,24 @@ export async function saveWorkspaceBusinessType(workspaceId, businessType, busin
   };
   writeAllProfiles(profiles);
   return { ...(name === undefined ? {} : { companyName: name }), businessType, businessDescription: description };
+}
+
+export async function saveWorkspaceBranding(workspaceId, branding) {
+  if (!workspaceId) throw new Error("A workspace is required.");
+  const rawLogo = String(branding.logoUrl || "").trim();
+  const logoUrl = rawLogo ? safeBusinessUrl(rawLogo) : null;
+  if (rawLogo && !logoUrl) throw new Error("Enter a public HTTPS logo URL.");
+  if (!/^#[\da-f]{6}$/i.test(branding.primaryColor) || !/^#[\da-f]{6}$/i.test(branding.accentColor)) {
+    throw new Error("Choose valid branding colors.");
+  }
+  const { data, error } = await supabase.from("workspaces").update({
+    logo_url: logoUrl,
+    primary_color: branding.primaryColor,
+    accent_color: branding.accentColor
+  }).eq("id", workspaceId).select("id").maybeSingle();
+  if (error) throw new Error(`Unable to save branding: ${error.message}`);
+  if (!data) throw new Error("Unable to save branding: workspace update not permitted.");
+  return { logoUrl: logoUrl || "", primaryColor: branding.primaryColor, accentColor: branding.accentColor };
 }
 
 export async function saveWorkspaceProfile(workspaceId, patch = {}) {

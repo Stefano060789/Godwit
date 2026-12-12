@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { supabase } from "../lib/supabase";
-import { getPollBranding } from "../lib/pollBranding";
+import { resolveVisitorBranding } from "../lib/pollBranding";
 import { reassignManagedCampaignPoll, resolveManagedQrToken } from "../lib/qrManage";
 import EggGuide from "../components/EggGuide";
 import { DONATION_FEATURE_ENABLED } from "../../lib/donationFeature.js";
@@ -91,6 +91,18 @@ function QrRedirectContent() {
       }
       if (campaign && !(await recordEggAccess(campaign.campaign_id, trialSessionId))) return;
 
+      // Workspace branding is the fallback for visitor Eggs when a poll has no branding of its own.
+      let workspaceBranding = null;
+      try {
+        const { data, error: brandingError } = await supabase
+          .rpc("get_public_workspace_branding", { target_token: token })
+          .maybeSingle();
+        if (brandingError) console.debug("Workspace branding unavailable:", brandingError.message);
+        workspaceBranding = data || null;
+      } catch (brandingError) {
+        console.debug("Workspace branding unavailable:", brandingError);
+      }
+
       // A QR code can be linked to several things at once (extra polls, admin-authored
       // info cards). If it has any, show a menu of everything instead of jumping
       // straight to a single poll - this also covers info-only QR codes with no poll.
@@ -138,12 +150,14 @@ function QrRedirectContent() {
         }
 
         const firstPollItem = sessionItems.find((item) => item.item_type === "poll");
-        const branding = getPollBranding(firstPollItem ? {
+        const pollBranding = firstPollItem ? {
           brand_name: firstPollItem.poll_brand_name,
           brand_logo_url: firstPollItem.poll_brand_logo_url,
           brand_primary_color: firstPollItem.poll_brand_primary_color,
           brand_accent_color: firstPollItem.poll_brand_accent_color
-        } : null);
+        } : null;
+
+        const branding = resolveVisitorBranding(pollBranding, workspaceBranding);
         setMenu({
           campaignId: campaign?.campaign_id || sessionItems[0].campaign_id,
           portalTitle: campaign?.portal_title || sessionItems[0].portal_title,
@@ -167,12 +181,12 @@ function QrRedirectContent() {
           return;
         }
         if (eggAiEnabled || isPreview) {
-          const branding = getPollBranding(campaignPoll ? {
+          const branding = resolveVisitorBranding(campaignPoll ? {
             brand_name: campaignPoll.brand_name,
             brand_logo_url: campaignPoll.brand_logo_url,
             brand_primary_color: campaignPoll.brand_primary_color,
             brand_accent_color: campaignPoll.brand_accent_color
-          } : null);
+          } : null, workspaceBranding);
           setMenu({
             campaignId: campaign.campaign_id,
             portalTitle: null,
@@ -201,7 +215,7 @@ function QrRedirectContent() {
           portalTitle: null,
           portalMessage: null,
           items: [],
-          branding: getPollBranding(null),
+          branding: resolveVisitorBranding(null, workspaceBranding),
           trialSessionId,
           aiConfig,
           aiEnabled: !isPreview,
@@ -216,7 +230,7 @@ function QrRedirectContent() {
           portalTitle: campaign.portal_title,
           portalMessage: campaign.portal_message,
           items: [],
-          branding: getPollBranding(null),
+          branding: resolveVisitorBranding(null, workspaceBranding),
           trialSessionId,
           aiEnabled: false,
           aiPreview: false
@@ -237,7 +251,7 @@ function QrRedirectContent() {
 
       if (isPreview) {
         setMenu({ items: [{ item_id: `legacy-${data.id}`, item_type: "poll", poll_id: data.id, poll_question: data.question, trial_session_id: trialSessionId }],
-          branding: getPollBranding(data), trialSessionId, aiEnabled: false, aiPreview: false });
+          branding: resolveVisitorBranding(data, workspaceBranding), trialSessionId, aiEnabled: false, aiPreview: false });
       } else navigate(`/vote/${data.id}`, { replace: true });
     }
 

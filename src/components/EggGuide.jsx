@@ -8,7 +8,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import IssueReportForm from "./IssueReportForm";
 import { accessibilityTagIcon, accessibilityTagLabel } from "../lib/accessibilityTags";
 import { INTENT_ICONS, buildGuideIntents, pickNextIntent } from "../lib/eggGuide";
-import { getContrastingTextColor, getReadableBrandColor } from "../lib/pollBranding";
+import { getBrandSurfaceColor, getContrastingTextColor, getReadableBrandColor } from "../lib/pollBranding";
 
 const DEFAULT_COPY = {
   ask: ["Ask me anything", "Get quick answers about this place."],
@@ -52,6 +52,7 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
   const [continuationRequest, setContinuationRequest] = useState(null);
   const brand = getReadableBrandColor(branding.primaryColor);
   const brandInk = getContrastingTextColor(brand);
+  const brandSurface = getBrandSurfaceColor(branding.primaryColor);
   const current = intents.find((intent) => intent.id === currentId) || null;
   const next = pickNextIntent(intents, [...doneIds, ...skippedIds]) || pickNextIntent(intents, doneIds);
   const goalStep = intents.find((intent) => intent.fromGoal && intent.kind !== "ask"
@@ -118,7 +119,7 @@ export default function EggGuide({ token, menu, goalKeys = [], preview = false, 
     });
   }
 
-  return <main className="egg-guide" style={{ "--egg-brand": brand, "--egg-brand-ink": brandInk }}>
+  return <main className="egg-guide" style={{ "--egg-brand": brand, "--egg-brand-ink": brandInk, "--egg-bg-surface": brandSurface }}>
     <header className="egg-guide-header">
       <LanguageSwitcher className="egg-guide-language" />
       {branding.logoUrl && <img src={branding.logoUrl} alt={`${branding.brandName || "Venue"} logo`} className="egg-guide-logo" />}

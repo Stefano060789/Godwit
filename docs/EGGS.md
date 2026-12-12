@@ -37,6 +37,31 @@ Both access links point to the same stable Egg token. Changing its customer
 experience does not require replacing the printed QR code or rewriting the NFC
 tag. Scan/tap counts are stored separately from submitted feedback.
 
+### Business branding
+
+The workspace owner can set an HTTPS logo URL and colors under Business Data.
+Website import suggests branding for the owner to review and apply; it does not
+automatically save it. Visitor Eggs use poll branding first, then business
+branding, then Godwit defaults. QR print artwork uses the business branding;
+NFC tags still contain the Egg link, not an image.
+
+The visitor-branding database migration is not production-ready until its local
+RLS tests pass and it has been independently reviewed. Once approved, the
+owner applies `supabase/20261211_workspace_branding.sql` to the Godwit Supabase
+project before deploying the matching application. It creates two public
+security-invoker RPCs and private helpers, without modifying existing data.
+Keep `godwit_private` out of the Data API exposed schemas. To verify the
+functions exist, run the following read-only query in the SQL editor:
+
+```sql
+select to_regprocedure('public.get_public_workspace_branding(text)'),
+       to_regprocedure('public.get_public_workspace_branding_by_poll(bigint)');
+```
+
+Then redeploy and test an active Egg, a public poll, a disabled Egg and printed
+artwork. Check access as an owner, editor and unrelated user. No SQL has been
+applied by this change.
+
 ### Recognizing an existing Egg
 
 Open **Recognize your Egg** in the Eggs page. Paste its QR or NFC link and press

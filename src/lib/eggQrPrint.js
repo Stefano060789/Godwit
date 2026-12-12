@@ -1,5 +1,6 @@
 import QRCode from "qrcode";
 import godwitMark from "../assets/godwit-mark.svg";
+import { getBrandSurfaceColor, getReadableBrandColor } from "./pollBranding";
 
 export const EGG_PRINT_FORMATS = {
   a4: { label: "A4", width: 210, height: 297 },
@@ -16,27 +17,98 @@ const escape = (value) => String(value).replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[character]);
 
+const DEFAULT_EGG_FILL = "#fffdf7";
+const DEFAULT_EGG_STROKE = "#ba985f";
+const DEFAULT_CAPTION_COLOR = "#284542";
+const DEFAULT_FOOTER_COLOR = "#725326";
+const DEFAULT_QR_DARK = "#102e2b";
+
+function isPublicHttpsUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return false;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+// Normalizes the optional workspace branding used for printed QR/NFC artwork.
+// Returns null when no usable branding was supplied so the default artwork stays unchanged.
+export function normalizePrintBranding(branding) {
+  if (!branding || typeof branding !== "object") return null;
+  const brandName = typeof branding.brandName === "string" ? branding.brandName.trim() : "";
+  const logoUrl = isPublicHttpsUrl(branding.logoUrl) ? branding.logoUrl.trim() : "";
+  const primaryColor = typeof branding.primaryColor === "string" ? branding.primaryColor.trim() : "";
+  const accentColor = typeof branding.accentColor === "string" ? branding.accentColor.trim() : "";
+  if (!brandName && !logoUrl && !primaryColor && !accentColor) return null;
+  return { brandName, logoUrl, primaryColor, accentColor };
+}
+
 export function eggPrintDimensions(format) {
   const paper = EGG_PRINT_FORMATS[format] || EGG_PRINT_FORMATS.a4;
   const width = Math.floor(Math.min(paper.width - 16, (paper.height - 16) * 400 / 480));
   return { ...paper, artworkWidth: width, artworkHeight: width * 1.2, qrWidth: width * .75 };
 }
 
-export async function createEggQrArtwork(url, { caption, logoDataUrl }) {
-  const qr = await QRCode.toString(url, { type: "svg", margin: 4, errorCorrectionLevel: "M", color: { dark: "#102e2b", light: "#ffffff" } });
+export async function createEggQrArtwork(url, { caption, logoDataUrl, branding } = {}) {
+  const brand = normalizePrintBranding(branding);
+  const qrDark = brand?.primaryColor ? getReadableBrandColor(brand.primaryColor, DEFAULT_QR_DARK) : DEFAULT_QR_DARK;
+  const qr = await QRCode.toString(url, { type: "svg", margin: 4, errorCorrectionLevel: "M", color: { dark: qrDark, light: "#ffffff" } });
   const qrData = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qr)}`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1440" viewBox="0 0 400 480">
-    <path d="M200 8C90 8 8 110 8 260C8 400 80 472 200 472C320 472 392 400 392 260C392 110 310 8 200 8Z" fill="#fffdf7" stroke="#ba985f" stroke-width="2"/>
+
+  if (!brand) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1440" viewBox="0 0 400 480">
+    <path d="M200 8C90 8 8 110 8 260C8 400 80 472 200 472C320 472 392 400 392 260C392 110 310 8 200 8Z" fill="${DEFAULT_EGG_FILL}" stroke="${DEFAULT_EGG_STROKE}" stroke-width="2"/>
     <image href="${escape(logoDataUrl)}" x="171" y="15" width="58" height="58"/>
     <image href="${escape(qrData)}" x="50" y="115" width="300" height="300"/>
-    <text x="200" y="432" text-anchor="middle" fill="#284542" font-family="Arial,sans-serif" font-size="18" font-weight="700">${escape(caption)}</text>
-    <text x="200" y="454" text-anchor="middle" fill="#725326" font-family="Arial,sans-serif" font-size="13" font-weight="700">hellogodwit.com</text>
+    <text x="200" y="432" text-anchor="middle" fill="${DEFAULT_CAPTION_COLOR}" font-family="Arial,sans-serif" font-size="18" font-weight="700">${escape(caption)}</text>
+    <text x="200" y="454" text-anchor="middle" fill="${DEFAULT_FOOTER_COLOR}" font-family="Arial,sans-serif" font-size="13" font-weight="700">hellogodwit.com</text>
+  </svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  const eggFill = brand.primaryColor ? getBrandSurfaceColor(brand.primaryColor) : DEFAULT_EGG_FILL;
+  const eggStroke = brand.accentColor ? getReadableBrandColor(brand.accentColor, DEFAULT_EGG_STROKE) : DEFAULT_EGG_STROKE;
+  const captionColor = brand.primaryColor ? getReadableBrandColor(brand.primaryColor, DEFAULT_CAPTION_COLOR) : DEFAULT_CAPTION_COLOR;
+  const footerColor = brand.accentColor ? getReadableBrandColor(brand.accentColor, DEFAULT_FOOTER_COLOR) : DEFAULT_FOOTER_COLOR;
+  const brandLine = brand.brandName
+    ? `<text x="200" y="424" text-anchor="middle" fill="${captionColor}" font-family="Arial,sans-serif" font-size="18" font-weight="700">${escape(brand.brandName)}</text>`
+    : "";
+  const captionLine = brand.brandName
+    ? `<text x="200" y="444" text-anchor="middle" fill="${captionColor}" font-family="Arial,sans-serif" font-size="13">${escape(caption)}</text>`
+    : `<text x="200" y="432" text-anchor="middle" fill="${captionColor}" font-family="Arial,sans-serif" font-size="18" font-weight="700">${escape(caption)}</text>`;
+  const footerY = brand.brandName ? 462 : 454;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1440" viewBox="0 0 400 480">
+    <path d="M200 8C90 8 8 110 8 260C8 400 80 472 200 472C320 472 392 400 392 260C392 110 310 8 200 8Z" fill="${eggFill}" stroke="${eggStroke}" stroke-width="2"/>
+    <image href="${escape(logoDataUrl)}" x="171" y="15" width="58" height="58"/>
+    <image href="${escape(qrData)}" x="50" y="115" width="300" height="300"/>
+    ${brandLine}
+    ${captionLine}
+    <text x="200" y="${footerY}" text-anchor="middle" fill="${footerColor}" font-family="Arial,sans-serif" font-size="13" font-weight="700">hellogodwit.com</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-export async function loadEggQrArtwork(url, caption) {
-  return createEggQrArtwork(url, { caption, logoDataUrl: await loadLogo() });
+export async function loadEggQrArtwork(url, caption, branding = null) {
+  const brand = normalizePrintBranding(branding);
+  const logoDataUrl = brand?.logoUrl
+    ? await loadBrandLogo(brand.logoUrl).catch(() => loadLogo())
+    : await loadLogo();
+  return createEggQrArtwork(url, { caption, logoDataUrl, branding: brand });
+}
+
+async function loadBrandLogo(logoUrl) {
+  const result = await fetch(logoUrl);
+  if (!result.ok) throw new Error("Unable to load the business logo.");
+  const blob = await result.blob();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Unable to read the business logo."));
+    reader.readAsDataURL(blob);
+  });
 }
 
 async function loadLogo() {
@@ -51,8 +123,8 @@ async function loadLogo() {
   });
 }
 
-export async function downloadEggQr(url, name, caption) {
-  const artwork = await loadEggQrArtwork(url, caption);
+export async function downloadEggQr(url, name, caption, branding = null) {
+  const artwork = await loadEggQrArtwork(url, caption, branding);
   const image = new Image();
   image.src = artwork;
   await image.decode();
@@ -101,7 +173,7 @@ export function eggPrintDocument({ t, returnUrl, format }) {
       </section></main></body></html>`;
 }
 
-export function openEggQrPrint({ url, format, t, returnUrl }) {
+export function openEggQrPrint({ url, format, t, returnUrl, branding = null }) {
   const popup = window.open("", "_blank");
   if (!popup) throw new Error(t("admin.engagement.campaigns.popupBlocked", { defaultValue: "Allow pop-ups to open the print preview." }));
   popup.document.write(eggPrintDocument({ t, returnUrl, format }));
@@ -119,7 +191,7 @@ export function openEggQrPrint({ url, format, t, returnUrl }) {
   doc.getElementById("print-button").addEventListener("click", () => { popup.focus(); popup.print(); });
   const image = doc.getElementById("qr-artwork");
   const status = doc.getElementById("print-status");
-  return loadEggQrArtwork(url, t("admin.engagement.campaigns.scanToView")).then(async artwork => {
+  return loadEggQrArtwork(url, t("admin.engagement.campaigns.scanToView"), branding).then(async artwork => {
     image.src = artwork;
     await image.decode();
     doc.getElementById("print-button").disabled = false;

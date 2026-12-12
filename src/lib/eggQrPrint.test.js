@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createEggQrArtwork, EGG_PRINT_FORMATS, eggPrintDimensions, eggPrintDocument } from "./eggQrPrint";
+import { createEggQrArtwork, EGG_PRINT_FORMATS, eggPrintDimensions, eggPrintDocument, normalizePrintBranding } from "./eggQrPrint";
 
 describe("Egg QR artwork and printing", () => {
   it.each(Object.keys(EGG_PRINT_FORMATS))("fits the %s paper and matches reported QR dimensions", format => {
@@ -38,5 +38,47 @@ describe("Egg QR artwork and printing", () => {
     expect(html).toContain(".print-controls{position:static;grid-row:1");
     expect(html).toContain('name=&quot;&lt;bad&gt;&quot;');
     expect(html).toContain(".print-controls{display:none!important}");
+  });
+  it("keeps the default artwork unchanged when no branding is supplied", async () => {
+    const artwork = await createEggQrArtwork("https://hellogodwit.com/qr/example", {
+      caption: "Scan to view", logoDataUrl: "data:image/png;base64,abc"
+    });
+    const svg = decodeURIComponent(artwork.split(",").slice(1).join(","));
+    expect(svg).toContain('fill="#fffdf7" stroke="#ba985f"');
+    expect(svg).toContain('y="432" text-anchor="middle" fill="#284542"');
+    expect(svg).toContain('y="454" text-anchor="middle" fill="#725326"');
+    const embeddedQr = decodeURIComponent(svg.match(/href="data:image\/svg\+xml;charset=utf-8,([^"]+)"/)[1]);
+    expect(embeddedQr).toContain('stroke="#102e2b"');
+  });
+  it("personalizes the printed artwork with the business name and brand colors", async () => {
+    const artwork = await createEggQrArtwork("https://hellogodwit.com/qr/example", {
+      caption: "Scan to view",
+      logoDataUrl: "data:image/png;base64,abc",
+      branding: { brandName: "Cafe Aurora", logoUrl: "https://example.com/logo.png", primaryColor: "#0f766e", accentColor: "#b45309" }
+    });
+    const svg = decodeURIComponent(artwork.split(",").slice(1).join(","));
+    expect(svg).toContain('font-size="18" font-weight="700">Cafe Aurora</text>');
+    expect(svg).toContain('font-size="13">Scan to view</text>');
+    expect(svg).toContain('y="462" text-anchor="middle"');
+    expect(svg).not.toContain('fill="#fffdf7"');
+    const embeddedQr = decodeURIComponent(svg.match(/href="data:image\/svg\+xml;charset=utf-8,([^"]+)"/)[1]);
+    expect(embeddedQr).not.toContain('stroke="#102e2b"');
+  });
+  it("escapes the business name in the printed artwork", async () => {
+    const artwork = await createEggQrArtwork("https://hellogodwit.com/qr/example", {
+      caption: "Scan to view",
+      logoDataUrl: "data:image/png;base64,abc",
+      branding: { brandName: "<script>alert(1)</script>" }
+    });
+    const svg = decodeURIComponent(artwork.split(",").slice(1).join(","));
+    expect(svg).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(svg).not.toContain("<script>");
+  });
+  it("rejects unsafe branding values before they reach the artwork", () => {
+    expect(normalizePrintBranding(null)).toBeNull();
+    expect(normalizePrintBranding({})).toBeNull();
+    expect(normalizePrintBranding({ logoUrl: "javascript:alert(1)" })).toBeNull();
+    expect(normalizePrintBranding({ logoUrl: "http://example.com/logo.png" })).toBeNull();
+    expect(normalizePrintBranding({ logoUrl: "https://example.com/logo.png" }).logoUrl).toBe("https://example.com/logo.png");
   });
 });

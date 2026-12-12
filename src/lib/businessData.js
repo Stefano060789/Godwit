@@ -110,7 +110,7 @@ async function submitBusinessWebsite(body) {
   });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || "Unable to import this website.");
-  return result.source;
+  return result;
 }
 
 export async function importBusinessWebsite(workspaceId, websiteUrl) {

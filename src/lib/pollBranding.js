@@ -43,6 +43,13 @@ export function getReadableBrandColor(color, fallback = DEFAULT_PRIMARY_COLOR) {
   return `#${rgb.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
 }
 
+// Computes a subtle surface background: 8% primary tint over 92% white.
+export function getBrandSurfaceColor(primaryColor) {
+  const rgb = parseHex(primaryColor) || parseHex(DEFAULT_PRIMARY_COLOR);
+  const tinted = rgb.map((channel) => Math.round(channel * 0.08 + 255 * 0.92));
+  return `#${tinted.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
+}
+
 export function getPollBranding(poll) {
   const pollMeta = readPollMeta(poll?.id);
   return {
@@ -51,4 +58,59 @@ export function getPollBranding(poll) {
     primaryColor: poll?.brand_primary_color ?? pollMeta.brand_primary_color ?? DEFAULT_PRIMARY_COLOR,
     accentColor: poll?.brand_accent_color ?? pollMeta.brand_accent_color ?? DEFAULT_ACCENT_COLOR
   };
+}
+
+const WORKSPACE_DEFAULT_NAME = "Godwit";
+const WORKSPACE_DEFAULT_PRIMARY_COLOR = "#2563eb";
+const WORKSPACE_DEFAULT_ACCENT_COLOR = "#0f172a";
+
+function isPublicHttpsUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return false;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+// Resolves branding for visitor pages: poll → workspace → Godwit defaults.
+// Each field falls back independently so a poll that only sets a logo still inherits
+// the workspace colours. workspaceBranding is optional (from the public branding RPC).
+export function resolveVisitorBranding(poll, workspaceBranding = null) {
+  const pollMeta = readPollMeta(poll?.id);
+  const pollValues = {
+    brandName: poll?.brand_name ?? pollMeta.brand_name ?? "",
+    logoUrl: poll?.brand_logo_url ?? pollMeta.brand_logo_url ?? "",
+    primaryColor: poll?.brand_primary_color ?? pollMeta.brand_primary_color ?? "",
+    accentColor: poll?.brand_accent_color ?? pollMeta.brand_accent_color ?? ""
+  };
+  const workspace = workspaceBranding || {};
+  const workspaceLogo = isPublicHttpsUrl(workspace.logo_url) ? workspace.logo_url : "";
+  const workspaceName = typeof workspace.name === "string" ? workspace.name.trim() : "";
+  const workspacePrimary = workspace.primary_color || "";
+  const workspaceAccent = workspace.accent_color || "";
+
+  const pollHasBranding = Boolean(pollValues.brandName || pollValues.logoUrl || pollValues.primaryColor || pollValues.accentColor);
+  const workspaceHasBranding = Boolean(
+    (workspaceName && workspaceName !== WORKSPACE_DEFAULT_NAME) ||
+    workspaceLogo ||
+    (workspacePrimary && workspacePrimary !== WORKSPACE_DEFAULT_PRIMARY_COLOR) ||
+    (workspaceAccent && workspaceAccent !== WORKSPACE_DEFAULT_ACCENT_COLOR)
+  );
+
+  const brandName = pollValues.brandName || (workspaceHasBranding ? workspaceName : "") || "Godwit";
+  const logoUrl = pollValues.logoUrl || workspaceLogo;
+  const primaryColor = pollValues.primaryColor ||
+    (workspaceHasBranding ? workspacePrimary : "") ||
+    DEFAULT_PRIMARY_COLOR;
+  const accentColor = pollValues.accentColor ||
+    (workspaceHasBranding ? workspaceAccent : "") ||
+    DEFAULT_ACCENT_COLOR;
+
+  let source = "default";
+  if (pollHasBranding) source = "poll";
+  else if (workspaceHasBranding) source = "workspace";
+
+  return { brandName, logoUrl, primaryColor, accentColor, source };
 }

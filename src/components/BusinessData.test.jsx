@@ -27,4 +27,12 @@ describe("BusinessData", () => {
     expect(markup).toContain("A workspace manager");
     expect(markup).not.toContain("<form");
   });
+
+  it("only offers branding edits to the workspace owner", () => {
+    const editor = renderToStaticMarkup(createElement(BusinessData, { workspaceId: "workspace", canManage: true, canManageBranding: false, t }));
+    const owner = renderToStaticMarkup(createElement(BusinessData, { workspaceId: "workspace", canManage: true, canManageBranding: true, t }));
+    expect(editor).toContain("Only the workspace owner can change branding.");
+    expect(editor).not.toContain("Save branding");
+    expect(owner).toContain("Save branding");
+  });
 });

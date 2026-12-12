@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "../lib/supabase";
@@ -98,6 +98,12 @@ export default function Admin() {
   });
   const [workspaceUserId, setWorkspaceUserId] = useState(null);
   const [interactionUsage, setInteractionUsage] = useState(null);
+  const printBranding = useMemo(() => ({
+    brandName: workspaceProfile.companyName || "",
+    logoUrl: workspaceProfile.logoUrl || "",
+    primaryColor: workspaceProfile.primaryColor || "",
+    accentColor: workspaceProfile.accentColor || ""
+  }), [workspaceProfile.companyName, workspaceProfile.logoUrl, workspaceProfile.primaryColor, workspaceProfile.accentColor]);
   const [currentUserRole, setCurrentUserRole] = useState("viewer");
   const [qrCampaigns, setQrCampaigns] = useState([]);
   const [eggAccessCounts, setEggAccessCounts] = useState({});
@@ -1190,7 +1196,7 @@ export default function Admin() {
 
   async function downloadCampaignQr(campaign, url) {
     try {
-      await downloadEggQr(url, campaign.name, t("admin.engagement.campaigns.scanToView"));
+      await downloadEggQr(url, campaign.name, t("admin.engagement.campaigns.scanToView"), printBranding);
     } catch (error) {
       console.error("Unable to download Egg QR", error);
       alert(t("admin.engagement.campaigns.qrLoadError"));
@@ -1199,7 +1205,7 @@ export default function Admin() {
 
   async function printCampaignQr(campaign, url) {
     try {
-      await openEggQrPrint({ url, format: qrPrintFormat, t, returnUrl: window.location.href });
+      await openEggQrPrint({ url, format: qrPrintFormat, t, returnUrl: window.location.href, branding: printBranding });
     } catch (error) {
       console.error("Unable to prepare Egg QR print", error);
       alert(error.message);
@@ -1402,7 +1408,8 @@ export default function Admin() {
         onSaved={(profile) => setWorkspaceProfile((current) => ({ ...current, ...profile }))}
         t={t}
       />}
-      {activeTab === "business" && workspaceUserId && <BusinessData workspaceId={workspaceUserId} canManage={permission.canManageWorkspace} t={t} />}
+      {activeTab === "business" && workspaceUserId && <BusinessData workspaceId={workspaceUserId} canManage={permission.canManageWorkspace} canManageBranding={currentUserRole === "owner"} t={t} workspaceProfile={workspaceProfile}
+        onBrandingSaved={(saved) => setWorkspaceProfile((current) => ({ ...current, ...saved }))} />}
       {activeTab === "goal" && <EggGoal
         businessType={workspaceProfile.businessType}
         initialSelection={startSelection}
@@ -2081,7 +2088,7 @@ export default function Admin() {
                       {showQr && (
                         <div className="space-y-3 rounded border border-[#2c3f66] bg-[#10203a] p-3">
                           <h4 className="font-semibold text-[#f4f7fb]">{t("admin.engagement.wizard.qrSetupTitle")}</h4>
-                          <EggQrPreview url={wizardUrl} format={qrPrintFormat} onFormatChange={setQrPrintFormat} t={t} />
+                          <EggQrPreview url={wizardUrl} format={qrPrintFormat} onFormatChange={setQrPrintFormat} t={t} branding={printBranding} />
                           <p className="truncate text-xs text-[#8ab4f8]">{wizardUrl}</p>
                           <button type="button" onClick={() => navigator.clipboard.writeText(wizardUrl)} className="rounded border border-[#385277] px-3 py-2 text-sm font-semibold text-[#dbe3f0] hover:bg-[#1f3252]">
                             {t("admin.engagement.campaigns.copyLink")}
@@ -2337,7 +2344,7 @@ export default function Admin() {
                   {t("admin.polls.card.cancel")}
                 </button>
               </div>
-              <EggQrPreview url={qrModifier.url} format={qrPrintFormat} onFormatChange={setQrPrintFormat} t={t} />
+              <EggQrPreview url={qrModifier.url} format={qrPrintFormat} onFormatChange={setQrPrintFormat} t={t} branding={printBranding} />
               <div className="mt-5 flex flex-wrap justify-end gap-2 border-t border-slate-700 pt-4">
                 <button type="button" onClick={() => downloadCampaignQr(qrModifier.campaign, qrModifier.url)} className="rounded bg-[#f2c744] px-4 py-2 font-semibold text-[#0b1a33] hover:bg-[#e3b93c]">
                   {t("admin.polls.card.downloadQr")}
