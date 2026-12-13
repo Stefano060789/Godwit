@@ -469,7 +469,17 @@
         "simplePrintHint": "Velik QR, preprost okvir jajca in dobro viden logotip Godwit. Predogled se ujema s prenosom in tiskom.",
         "popupBlocked": "Dovolite pojavna okna za predogled tiskanja.",
         "scanToView": "Skenirajte za ogled",
-        "returnToDashboard": "Nazaj na Godwit"
+        "returnToDashboard": "Nazaj na Godwit",
+        "printAction": "Tiskanje / izbira tiskalnika",
+        "preparingQr": "QR koda se pripravlja…",
+        "qrReady": "QR koda pripravljena. Izberite tiskalnik za tiskanje.",
+        "qrLoadError": "Slike plakata ali QR kode ni bilo mogoče naložiti. Zaprite to stran in poskusite znova.",
+        "brandingSettingsLink": "Spremenite logo in barve v nastavitvah Branding",
+        "changePoll": "Spremeni anketo:",
+        "orRotate": "Ali rotiraj:",
+        "noRotation": "Brez rotacije",
+        "itemsOnQr": "Upravljajte izkušnjo tega Egga ({{count}})",
+        "itemsHint": "Dodajte ankete, informativne kartice, nagrade in naloge k tem Eggu. Stranke lahko odprejo enako izkušnjo prek QR kode ali NFC."
       }
     },
     "hub": {

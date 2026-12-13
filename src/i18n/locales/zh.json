@@ -527,7 +527,13 @@
         "orRotate": "或轮换：",
         "noRotation": "不轮换",
         "itemsOnQr": "管理此 Egg 的体验 ({{count}})",
-        "itemsHint": "为此 Egg 添加投票、信息卡、奖励和任务。客户可通过二维码或 NFC 打开相同体验。"
+        "itemsHint": "为此 Egg 添加投票、信息卡、奖励和任务。客户可通过二维码或 NFC 打开相同体验。",
+        "printAction": "打印 / 选择打印机",
+        "preparingQr": "正在准备二维码…",
+        "qrReady": "二维码已就绪。选择打印机进行打印。",
+        "qrLoadError": "无法加载海报图片或二维码。请关闭此页面并重试。",
+        "brandingSettingsLink": "在品牌设置中更改 Logo 和颜色",
+        "returnToDashboard": "返回 Godwit"
       },
       "wizard": {
         "stepOf": "第 {{step}} 步，共 {{total}} 步",

@@ -1178,6 +1178,7 @@
         "preparingQr": "QR-Code wird vorbereitet…",
         "qrReady": "QR-Code bereit. Wählen Sie einen Drucker zum Drucken.",
         "qrLoadError": "Das Posterbild oder der QR-Code konnte nicht geladen werden. Schließen Sie diese Seite und versuchen Sie es erneut.",
+        "brandingSettingsLink": "Logo & Farben in den Branding-Einstellungen ändern",
         "changePoll": "Umfrage ändern:",
         "orRotate": "Oder rotieren:",
         "noRotation": "Keine Rotation",

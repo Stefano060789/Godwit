@@ -1178,6 +1178,7 @@
         "preparingQr": "Preparazione del codice QR…",
         "qrReady": "Codice QR pronto. Scegli una stampante per stampare.",
         "qrLoadError": "Impossibile caricare l'immagine del poster o il codice QR. Chiudi questa pagina e riprova.",
+        "brandingSettingsLink": "Cambia logo e colori nelle impostazioni Branding",
         "changePoll": "Cambia sondaggio:",
         "orRotate": "Oppure ruota:",
         "noRotation": "Nessuna rotazione",

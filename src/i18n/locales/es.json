@@ -527,7 +527,13 @@
         "orRotate": "O rotar:",
         "noRotation": "Sin rotación",
         "itemsOnQr": "Gestionar la experiencia de este Egg ({{count}})",
-        "itemsHint": "Añade encuestas, tarjetas informativas, recompensas y tareas a este Egg. Los clientes pueden abrir la misma experiencia por QR o NFC."
+        "itemsHint": "Añade encuestas, tarjetas informativas, recompensas y tareas a este Egg. Los clientes pueden abrir la misma experiencia por QR o NFC.",
+        "printAction": "Imprimir / elegir impresora",
+        "preparingQr": "Preparando código QR…",
+        "qrReady": "Código QR listo. Elige una impresora para imprimir.",
+        "qrLoadError": "No se pudo cargar la imagen del póster o el código QR. Cierra esta página e inténtalo de nuevo.",
+        "brandingSettingsLink": "Cambiar logo y colores en Ajustes de marca",
+        "returnToDashboard": "Volver a Godwit"
       },
       "wizard": {
         "stepOf": "Paso {{step}} de {{total}}",
