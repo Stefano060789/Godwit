@@ -1,0 +1,2393 @@
+{
+    "@babel/code-frame@7.29.17": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\code-frame",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\code-frame\\LICENSE"
+    },
+    "@babel/generator@7.29.19": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\generator",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\generator\\LICENSE"
+    },
+    "@babel/helper-globals@7.29.17": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\helper-globals",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\helper-globals\\LICENSE"
+    },
+    "@babel/helper-string-parser@7.29.17": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\helper-string-parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\helper-string-parser\\LICENSE"
+    },
+    "@babel/helper-validator-identifier@7.29.17": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\helper-validator-identifier",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\helper-validator-identifier\\LICENSE"
+    },
+    "@babel/parser@7.29.19": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\parser\\LICENSE"
+    },
+    "@babel/parser@7.29.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\@babel\\parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\@babel\\parser\\LICENSE"
+    },
+    "@babel/runtime@7.29.7": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\runtime",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\runtime\\LICENSE"
+    },
+    "@babel/template@7.29.17": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\template",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\template\\LICENSE"
+    },
+    "@babel/traverse@7.29.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\@babel\\traverse",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\@babel\\traverse\\LICENSE"
+    },
+    "@babel/types@7.29.18": {
+        "licenses": "MIT",
+        "repository": "https://github.com/babel/babel",
+        "publisher": "The Babel Team",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\types",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@babel\\types\\LICENSE"
+    },
+    "@esbuild/win32-x64@0.28.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/evanw/esbuild",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@esbuild\\win32-x64",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@esbuild\\win32-x64\\README.md"
+    },
+    "@jridgewell/gen-mapping@0.3.13": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jridgewell/sourcemaps",
+        "publisher": "Justin Ridgewell",
+        "email": "justin@ridgewell.name",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\gen-mapping",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\gen-mapping\\LICENSE"
+    },
+    "@jridgewell/resolve-uri@3.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jridgewell/resolve-uri",
+        "publisher": "Justin Ridgewell",
+        "email": "justin@ridgewell.name",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\resolve-uri",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\resolve-uri\\LICENSE"
+    },
+    "@jridgewell/sourcemap-codec@1.6.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jridgewell/sourcemaps",
+        "publisher": "Justin Ridgewell",
+        "email": "justin@ridgewell.name",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\sourcemap-codec",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\sourcemap-codec\\LICENSE"
+    },
+    "@jridgewell/trace-mapping@0.3.31": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jridgewell/sourcemaps",
+        "publisher": "Justin Ridgewell",
+        "email": "justin@ridgewell.name",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\trace-mapping",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@jridgewell\\trace-mapping\\LICENSE"
+    },
+    "@kurkle/color@0.3.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/kurkle/color",
+        "publisher": "Jukka Kurkela",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@kurkle\\color",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@kurkle\\color\\LICENSE.md"
+    },
+    "@opentelemetry/api-logs@0.220.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\api-logs",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\api-logs\\LICENSE"
+    },
+    "@opentelemetry/api@1.9.1": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\api",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\api\\LICENSE"
+    },
+    "@opentelemetry/core@2.11.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\core",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\core\\LICENSE"
+    },
+    "@opentelemetry/instrumentation@0.220.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\instrumentation",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\instrumentation\\LICENSE"
+    },
+    "@opentelemetry/resources@2.11.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\resources",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\resources\\LICENSE"
+    },
+    "@opentelemetry/sdk-trace-base@2.11.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\sdk-trace-base",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\sdk-trace-base\\LICENSE"
+    },
+    "@opentelemetry/sdk-trace@2.11.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\sdk-trace",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\sdk-trace\\LICENSE"
+    },
+    "@opentelemetry/semantic-conventions@1.43.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/open-telemetry/opentelemetry-js",
+        "publisher": "OpenTelemetry Authors",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\semantic-conventions",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@opentelemetry\\semantic-conventions\\LICENSE"
+    },
+    "@pinojs/redact@0.4.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/pinojs/redact",
+        "publisher": "Matteo Collina",
+        "email": "hello@matteocollina.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@pinojs\\redact",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@pinojs\\redact\\LICENSE"
+    },
+    "@react-email/body@0.3.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\body",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\body\\license.md"
+    },
+    "@react-email/button@0.2.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\button",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\button\\license.md"
+    },
+    "@react-email/code-block@0.2.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\code-block",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\code-block\\license.md"
+    },
+    "@react-email/code-inline@0.0.6": {
+        "licenses": "MIT",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\code-inline",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\code-inline\\license.md"
+    },
+    "@react-email/column@0.0.14": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\column",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\column\\license.md"
+    },
+    "@react-email/components@1.0.12": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\components",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\components\\license.md"
+    },
+    "@react-email/container@0.0.16": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\container",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\container\\license.md"
+    },
+    "@react-email/font@0.0.10": {
+        "licenses": "MIT",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\font",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\font\\license.md"
+    },
+    "@react-email/head@0.0.13": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\head",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\head\\license.md"
+    },
+    "@react-email/heading@0.0.16": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\heading",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\heading\\license.md"
+    },
+    "@react-email/hr@0.0.12": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\hr",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\hr\\license.md"
+    },
+    "@react-email/html@0.0.12": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\html",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\html\\license.md"
+    },
+    "@react-email/img@0.0.12": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\img",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\img\\license.md"
+    },
+    "@react-email/link@0.0.13": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\link",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\link\\license.md"
+    },
+    "@react-email/markdown@0.0.18": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\markdown",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\markdown\\license.md"
+    },
+    "@react-email/preview@0.0.14": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\preview",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\preview\\license.md"
+    },
+    "@react-email/render@2.0.6": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\license.md"
+    },
+    "@react-email/render@2.3.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\@react-email\\render",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\@react-email\\render\\license.md"
+    },
+    "@react-email/row@0.0.13": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\row",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\row\\license.md"
+    },
+    "@react-email/section@0.0.17": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\section",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\section\\license.md"
+    },
+    "@react-email/tailwind@2.0.7": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\tailwind",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\tailwind\\license.md"
+    },
+    "@react-email/text@0.1.6": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\text",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\text\\license.md"
+    },
+    "@selderee/plugin-htmlparser2@0.11.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/selderee",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\@selderee\\plugin-htmlparser2",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\@selderee\\plugin-htmlparser2\\LICENSE"
+    },
+    "@selderee/plugin-htmlparser2@0.12.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/selderee",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@selderee\\plugin-htmlparser2",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@selderee\\plugin-htmlparser2\\LICENSE"
+    },
+    "@sentry/browser-utils@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\browser-utils",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\browser-utils\\LICENSE"
+    },
+    "@sentry/browser@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\browser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\browser\\LICENSE"
+    },
+    "@sentry/conventions@0.16.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-conventions",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\conventions",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\conventions\\LICENSE"
+    },
+    "@sentry/core@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\core",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\core\\LICENSE"
+    },
+    "@sentry/feedback@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\feedback",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\feedback\\LICENSE"
+    },
+    "@sentry/node-core@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\node-core",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\node-core\\LICENSE"
+    },
+    "@sentry/node@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\node",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\node\\LICENSE"
+    },
+    "@sentry/opentelemetry@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\opentelemetry",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\opentelemetry\\LICENSE"
+    },
+    "@sentry/react@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\react",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\react\\LICENSE"
+    },
+    "@sentry/replay-canvas@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\replay-canvas",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\replay-canvas\\LICENSE"
+    },
+    "@sentry/replay@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\replay",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\replay\\LICENSE"
+    },
+    "@sentry/server-utils@10.73.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/getsentry/sentry-javascript",
+        "publisher": "Sentry",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\server-utils",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@sentry\\server-utils\\README.md"
+    },
+    "@socket.io/component-emitter@3.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/socketio/emitter",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@socket.io\\component-emitter",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@socket.io\\component-emitter\\LICENSE"
+    },
+    "@supabase/auth-js@2.112.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/supabase-js",
+        "publisher": "Supabase",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\auth-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\auth-js\\LICENSE"
+    },
+    "@supabase/functions-js@2.112.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/supabase-js",
+        "publisher": "Supabase",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\functions-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\functions-js\\LICENSE"
+    },
+    "@supabase/phoenix@0.4.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/phoenix",
+        "publisher": "Chris McCord",
+        "email": "chris@chrismccord.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\phoenix",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\phoenix\\LICENSE.md"
+    },
+    "@supabase/postgrest-js@2.112.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/supabase-js",
+        "publisher": "Supabase",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\postgrest-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\postgrest-js\\LICENSE"
+    },
+    "@supabase/realtime-js@2.112.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/supabase-js",
+        "publisher": "Supabase",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\realtime-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\realtime-js\\LICENSE"
+    },
+    "@supabase/storage-js@2.112.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/supabase-js",
+        "publisher": "Supabase",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\storage-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\storage-js\\LICENSE"
+    },
+    "@supabase/supabase-js@2.112.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/supabase-js",
+        "publisher": "Supabase",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\supabase-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@supabase\\supabase-js\\LICENSE"
+    },
+    "@types/cors@2.8.19": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\cors",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\cors\\LICENSE"
+    },
+    "@types/debug@4.1.13": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\debug",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\debug\\LICENSE"
+    },
+    "@types/estree-jsx@1.0.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\estree-jsx",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\estree-jsx\\LICENSE"
+    },
+    "@types/estree@1.0.11": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\estree",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\estree\\LICENSE"
+    },
+    "@types/hast@3.0.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\hast",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\hast\\LICENSE"
+    },
+    "@types/mdast@4.0.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\mdast",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\mdast\\LICENSE"
+    },
+    "@types/ms@2.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\ms",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\ms\\LICENSE"
+    },
+    "@types/node@26.6.12": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\node",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\node\\LICENSE"
+    },
+    "@types/react@19.3.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\react",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\react\\LICENSE"
+    },
+    "@types/unist@2.0.11": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\parse-entities\\node_modules\\@types\\unist",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\parse-entities\\node_modules\\@types\\unist\\LICENSE"
+    },
+    "@types/unist@3.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\unist",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\unist\\LICENSE"
+    },
+    "@types/ws@8.18.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\ws",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@types\\ws\\LICENSE"
+    },
+    "@ungap/structured-clone@1.4.0": {
+        "licenses": "ISC",
+        "repository": "https://github.com/ungap/structured-clone",
+        "publisher": "Andrea Giammarchi",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@ungap\\structured-clone",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@ungap\\structured-clone\\LICENSE"
+    },
+    "@zone-eu/mailsplit@5.4.19": {
+        "licenses": "(MIT OR EUPL-1.1+)",
+        "repository": "https://github.com/zone-eu/mailsplit",
+        "publisher": "Andris Reinman",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@zone-eu\\mailsplit",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@zone-eu\\mailsplit\\LICENSE.MIT"
+    },
+    "accepts@1.3.9": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/accepts",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts\\LICENSE"
+    },
+    "ajv-formats@3.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/ajv-validator/ajv-formats",
+        "publisher": "Evgeny Poberezkin",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ajv-formats",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ajv-formats\\LICENSE"
+    },
+    "ajv@8.20.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/ajv-validator/ajv",
+        "publisher": "Evgeny Poberezkin",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ajv",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ajv\\LICENSE"
+    },
+    "ansi-regex@5.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/chalk/ansi-regex",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ansi-regex",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ansi-regex\\license"
+    },
+    "ansi-styles@4.3.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/chalk/ansi-styles",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ansi-styles",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ansi-styles\\license"
+    },
+    "atomic-sleep@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/davidmarkclements/atomic-sleep",
+        "publisher": "David Mark Clements",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\atomic-sleep",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\atomic-sleep\\LICENSE"
+    },
+    "atomically@2.1.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fabiospampinato/atomically",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\atomically",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\atomically\\license"
+    },
+    "bail@2.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/bail",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\bail",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\bail\\license"
+    },
+    "camelcase@5.3.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/camelcase",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\camelcase",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\camelcase\\license"
+    },
+    "ccount@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/ccount",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ccount",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ccount\\license"
+    },
+    "character-entities-html4@2.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/character-entities-html4",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-entities-html4",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-entities-html4\\license"
+    },
+    "character-entities-legacy@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/character-entities-legacy",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-entities-legacy",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-entities-legacy\\license"
+    },
+    "character-entities@2.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/character-entities",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-entities",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-entities\\license"
+    },
+    "character-reference-invalid@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/character-reference-invalid",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-reference-invalid",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\character-reference-invalid\\license"
+    },
+    "chart.js@4.5.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/chartjs/Chart.js",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\chart.js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\chart.js\\LICENSE.md"
+    },
+    "chokidar@5.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/paulmillr/chokidar",
+        "publisher": "Paul Miller",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\chokidar",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\chokidar\\LICENSE"
+    },
+    "citty@0.2.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/unjs/citty",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\citty",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\citty\\LICENSE"
+    },
+    "cjs-module-lexer@2.2.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nodejs/cjs-module-lexer",
+        "publisher": "Guy Bedford",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cjs-module-lexer",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cjs-module-lexer\\LICENSE"
+    },
+    "cliui@6.0.0": {
+        "licenses": "ISC",
+        "repository": "https://github.com/yargs/cliui",
+        "publisher": "Ben Coe",
+        "email": "ben@npmjs.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cliui",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cliui\\LICENSE.txt"
+    },
+    "color-convert@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/Qix-/color-convert",
+        "publisher": "Heather Arthur",
+        "email": "fayearthur@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\color-convert",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\color-convert\\LICENSE"
+    },
+    "color-name@1.1.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/colorjs/color-name",
+        "publisher": "DY",
+        "email": "dfcreative@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\color-name",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\color-name\\LICENSE"
+    },
+    "comma-separated-tokens@2.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/comma-separated-tokens",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\comma-separated-tokens",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\comma-separated-tokens\\license"
+    },
+    "commander@13.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/tj/commander.js",
+        "publisher": "TJ Holowaychuk",
+        "email": "tj@vision-media.ca",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\commander",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\commander\\LICENSE"
+    },
+    "conf@15.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/conf",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\conf",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\conf\\license"
+    },
+    "cookie@0.7.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/cookie",
+        "publisher": "Roman Shtylman",
+        "email": "shtylman@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\engine.io\\node_modules\\cookie",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\engine.io\\node_modules\\cookie\\LICENSE"
+    },
+    "cookie@1.1.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/cookie",
+        "publisher": "Roman Shtylman",
+        "email": "shtylman@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cookie",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cookie\\LICENSE"
+    },
+    "cors@2.8.6": {
+        "licenses": "MIT",
+        "repository": "https://github.com/expressjs/cors",
+        "publisher": "Troy Goode",
+        "email": "troygoode@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cors",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\cors\\LICENSE"
+    },
+    "css-tree@3.2.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/csstree/csstree",
+        "publisher": "Roman Dvornov",
+        "email": "rdvornov@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\css-tree",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\css-tree\\LICENSE"
+    },
+    "csstype@3.2.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/frenic/csstype",
+        "publisher": "Fredrik Nicol",
+        "email": "fredrik.nicol@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\csstype",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\csstype\\LICENSE"
+    },
+    "debounce-fn@6.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/debounce-fn",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\debounce-fn",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\debounce-fn\\license"
+    },
+    "debug@4.4.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/debug-js/debug",
+        "publisher": "Josh Junon",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\debug",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\debug\\LICENSE"
+    },
+    "decamelize@1.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/decamelize",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\decamelize",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\decamelize\\license"
+    },
+    "decode-named-character-reference@1.3.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/decode-named-character-reference",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\decode-named-character-reference",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\decode-named-character-reference\\license"
+    },
+    "deepmerge-ts@8.0.2": {
+        "licenses": "BSD-3-Clause",
+        "repository": "https://github.com/RebeccaStevens/deepmerge-ts",
+        "publisher": "Rebecca Stevens",
+        "email": "rebecca.stevens@outlook.co.nz",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\deepmerge-ts",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\deepmerge-ts\\LICENSE"
+    },
+    "deepmerge@4.3.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/TehShrike/deepmerge",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\deepmerge",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\deepmerge\\license.txt"
+    },
+    "dequal@2.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/lukeed/dequal",
+        "publisher": "Luke Edwards",
+        "email": "luke.edwards05@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dequal",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dequal\\license"
+    },
+    "devlop@1.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/devlop",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\devlop",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\devlop\\license"
+    },
+    "dijkstrajs@1.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/tcort/dijkstrajs",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dijkstrajs",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dijkstrajs\\LICENSE.md"
+    },
+    "dom-serializer@2.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/cheeriojs/dom-serializer",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dom-serializer",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dom-serializer\\LICENSE"
+    },
+    "domelementtype@2.3.0": {
+        "licenses": "BSD-2-Clause",
+        "repository": "https://github.com/fb55/domelementtype",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\domelementtype",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\domelementtype\\LICENSE"
+    },
+    "domhandler@5.0.3": {
+        "licenses": "BSD-2-Clause",
+        "repository": "https://github.com/fb55/domhandler",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\domhandler",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\domhandler\\LICENSE"
+    },
+    "domutils@3.2.2": {
+        "licenses": "BSD-2-Clause",
+        "repository": "https://github.com/fb55/domutils",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\domutils",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\domutils\\LICENSE"
+    },
+    "dot-prop@10.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/dot-prop",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dot-prop",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dot-prop\\license"
+    },
+    "emoji-regex@8.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mathiasbynens/emoji-regex",
+        "publisher": "Mathias Bynens",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\emoji-regex",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\emoji-regex\\LICENSE-MIT.txt"
+    },
+    "encoding-japanese@2.4.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/polygonplanet/encoding.js",
+        "publisher": "polygonplanet",
+        "email": "polygon.planet.aqua@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\encoding-japanese",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\encoding-japanese\\LICENSE"
+    },
+    "engine.io-parser@5.2.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/socketio/socket.io",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\engine.io-parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\engine.io-parser\\LICENSE"
+    },
+    "engine.io@6.6.13": {
+        "licenses": "MIT",
+        "repository": "https://github.com/socketio/socket.io",
+        "publisher": "Guillermo Rauch",
+        "email": "guillermo@learnboost.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\engine.io",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\engine.io\\LICENSE"
+    },
+    "entities@4.5.0": {
+        "licenses": "BSD-2-Clause",
+        "repository": "https://github.com/fb55/entities",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\entities",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\entities\\LICENSE"
+    },
+    "entities@7.0.1": {
+        "licenses": "BSD-2-Clause",
+        "repository": "https://github.com/fb55/entities",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\htmlparser2\\node_modules\\entities",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\htmlparser2\\node_modules\\entities\\LICENSE"
+    },
+    "env-paths@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/env-paths",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\conf\\node_modules\\env-paths",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\conf\\node_modules\\env-paths\\license"
+    },
+    "es-module-lexer@2.3.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/guybedford/es-module-lexer",
+        "publisher": "Guy Bedford",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\es-module-lexer",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\es-module-lexer\\LICENSE"
+    },
+    "esbuild@0.28.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/evanw/esbuild",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\esbuild",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\esbuild\\LICENSE.md"
+    },
+    "estree-util-is-identifier-name@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/estree-util-is-identifier-name",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\estree-util-is-identifier-name",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\estree-util-is-identifier-name\\license"
+    },
+    "extend@3.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/justmoon/node-extend",
+        "publisher": "Stefan Thomas",
+        "email": "justmoon@members.fsf.org",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\extend",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\extend\\LICENSE"
+    },
+    "fast-deep-equal@3.1.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/epoberezkin/fast-deep-equal",
+        "publisher": "Evgeny Poberezkin",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\fast-deep-equal",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\fast-deep-equal\\LICENSE"
+    },
+    "fast-uri@3.1.9": {
+        "licenses": "BSD-3-Clause",
+        "repository": "https://github.com/fastify/fast-uri",
+        "publisher": "Vincent Le Goff",
+        "email": "vince.legoff@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\fast-uri",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\fast-uri\\LICENSE"
+    },
+    "find-up@4.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/find-up",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\find-up",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\find-up\\license"
+    },
+    "get-caller-file@2.0.5": {
+        "licenses": "ISC",
+        "repository": "https://github.com/stefanpenner/get-caller-file",
+        "publisher": "Stefan Penner",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\get-caller-file",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\get-caller-file\\LICENSE.md"
+    },
+    "godwit@1.0.1": {
+        "licenses": "UNLICENSED",
+        "private": true,
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit"
+    },
+    "hast-util-to-jsx-runtime@2.3.7": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/hast-util-to-jsx-runtime",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\hast-util-to-jsx-runtime",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\hast-util-to-jsx-runtime\\license"
+    },
+    "hast-util-whitespace@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/hast-util-whitespace",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\hast-util-whitespace",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\hast-util-whitespace\\license"
+    },
+    "he@1.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mathiasbynens/he",
+        "publisher": "Mathias Bynens",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\he",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\he\\LICENSE-MIT.txt"
+    },
+    "html-parse-stringify@4.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/i18next/html-parse-stringify",
+        "publisher": "Henrik Joreteg",
+        "email": "henrik@joreteg.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html-parse-stringify",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html-parse-stringify\\LICENSE"
+    },
+    "html-to-text@10.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/html-to-text/node-html-to-text",
+        "publisher": "Malte Legenhausen",
+        "email": "legenhausen@werk85.de",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html-to-text",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html-to-text\\LICENSE"
+    },
+    "html-to-text@9.0.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/html-to-text/node-html-to-text",
+        "publisher": "Malte Legenhausen",
+        "email": "legenhausen@werk85.de",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\html-to-text",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\html-to-text\\LICENSE"
+    },
+    "html-url-attributes@3.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/rehypejs/rehype-minify.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html-url-attributes",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html-url-attributes\\license"
+    },
+    "html5parser@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/acrazing/html5parser",
+        "publisher": "acrazing",
+        "email": "joking.young@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html5parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\html5parser\\LICENSE"
+    },
+    "htmlparser2@10.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fb55/htmlparser2",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\htmlparser2",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\htmlparser2\\LICENSE"
+    },
+    "htmlparser2@8.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fb55/htmlparser2",
+        "publisher": "Felix Boehm",
+        "email": "me@feedic.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\htmlparser2",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\htmlparser2\\LICENSE"
+    },
+    "i18next-browser-languagedetector@8.2.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/i18next/i18next-browser-languageDetector",
+        "publisher": "Jan Mühlemann",
+        "email": "jan.muehlemann@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\i18next-browser-languagedetector",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\i18next-browser-languagedetector\\LICENSE"
+    },
+    "i18next@26.4.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/i18next/i18next",
+        "publisher": "Jan Mühlemann",
+        "email": "jan.muehlemann@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\i18next",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\i18next\\LICENSE"
+    },
+    "iceberg-js@0.8.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/supabase/iceberg-js",
+        "publisher": "mandarini",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\iceberg-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\iceberg-js\\LICENSE"
+    },
+    "iconv-lite@0.7.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/pillarjs/iconv-lite",
+        "publisher": "Alexander Shtuchkin",
+        "email": "ashtuchkin@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\iconv-lite",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\iconv-lite\\LICENSE"
+    },
+    "imapflow@2.2.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/postalsys/imapflow",
+        "publisher": "Postal Systems OÜ",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\imapflow",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\imapflow\\LICENSE.txt"
+    },
+    "import-in-the-middle@3.4.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/nodejs/import-in-the-middle",
+        "publisher": "Bryan English",
+        "email": "bryan.english@datadoghq.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\import-in-the-middle",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\import-in-the-middle\\LICENSE",
+        "noticeFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\import-in-the-middle\\NOTICE"
+    },
+    "inline-style-parser@0.2.9": {
+        "licenses": "MIT",
+        "repository": "https://github.com/remarkablemark/inline-style-parser",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\inline-style-parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\inline-style-parser\\LICENSE"
+    },
+    "ip-address@10.7.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/beaugunderson/ip-address",
+        "publisher": "Beau Gunderson",
+        "email": "beau@beaugunderson.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ip-address",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ip-address\\LICENSE"
+    },
+    "is-alphabetical@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/is-alphabetical",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-alphabetical",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-alphabetical\\license"
+    },
+    "is-alphanumerical@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/is-alphanumerical",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-alphanumerical",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-alphanumerical\\license"
+    },
+    "is-decimal@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/is-decimal",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-decimal",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-decimal\\license"
+    },
+    "is-fullwidth-code-point@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/is-fullwidth-code-point",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-fullwidth-code-point",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-fullwidth-code-point\\license"
+    },
+    "is-hexadecimal@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/is-hexadecimal",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-hexadecimal",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-hexadecimal\\license"
+    },
+    "is-plain-obj@4.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/is-plain-obj",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-plain-obj",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-plain-obj\\license"
+    },
+    "is-unicode-supported@2.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/is-unicode-supported",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-unicode-supported",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\is-unicode-supported\\license"
+    },
+    "jiti@2.6.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/unjs/jiti",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\jiti",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\jiti\\LICENSE"
+    },
+    "js-tokens@4.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/lydell/js-tokens",
+        "publisher": "Simon Lydell",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\js-tokens",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\js-tokens\\LICENSE"
+    },
+    "jsesc@3.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mathiasbynens/jsesc",
+        "publisher": "Mathias Bynens",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\jsesc",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\jsesc\\LICENSE-MIT.txt"
+    },
+    "json-schema-traverse@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/epoberezkin/json-schema-traverse",
+        "publisher": "Evgeny Poberezkin",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\json-schema-traverse",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\json-schema-traverse\\LICENSE"
+    },
+    "json-schema-typed@8.0.2": {
+        "licenses": "BSD-2-Clause",
+        "repository": "https://github.com/RemyRylan/json-schema-typed",
+        "publisher": "Remy Rylan",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\json-schema-typed",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\json-schema-typed\\LICENSE.md"
+    },
+    "json5@2.2.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/json5/json5",
+        "publisher": "Aseem Kishore",
+        "email": "aseem.kishore@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\json5",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\json5\\LICENSE.md"
+    },
+    "jsqr@1.4.0": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/cozmo/jsQR",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\jsqr",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\jsqr\\LICENSE"
+    },
+    "kleur@3.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/lukeed/kleur",
+        "publisher": "Luke Edwards",
+        "email": "luke.edwards05@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\kleur",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\kleur\\license"
+    },
+    "leac@0.6.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/leac",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\leac",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\leac\\LICENSE"
+    },
+    "leac@0.7.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/leac",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\leac",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\leac\\LICENSE"
+    },
+    "libbase64@1.3.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nodemailer/libbase64",
+        "publisher": "Andris Reinman",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\libbase64",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\libbase64\\LICENSE"
+    },
+    "libmime@5.4.6": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nodemailer/libmime",
+        "publisher": "Andris Reinman",
+        "email": "andris@kreata.ee",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\libmime",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\libmime\\LICENSE"
+    },
+    "libqp@2.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nodemailer/libqp",
+        "publisher": "Andris Reinman",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\libqp",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\libqp\\LICENSE"
+    },
+    "linkify-it@5.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/markdown-it/linkify-it",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\linkify-it",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\linkify-it\\LICENSE"
+    },
+    "locate-path@5.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/locate-path",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\locate-path",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\locate-path\\license"
+    },
+    "log-symbols@7.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/log-symbols",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\log-symbols",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\log-symbols\\license"
+    },
+    "longest-streak@3.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/longest-streak",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\longest-streak",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\longest-streak\\license"
+    },
+    "mailparser@3.9.33": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nodemailer/mailparser",
+        "publisher": "Andris Reinman",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mailparser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mailparser\\LICENSE"
+    },
+    "marked@15.0.12": {
+        "licenses": "MIT",
+        "repository": "https://github.com/markedjs/marked",
+        "publisher": "Christopher Jeffrey",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\marked",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\marked\\LICENSE.md"
+    },
+    "mdast-util-from-markdown@2.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-from-markdown",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-from-markdown",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-from-markdown\\license"
+    },
+    "mdast-util-mdx-expression@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-mdx-expression",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-mdx-expression",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-mdx-expression\\license"
+    },
+    "mdast-util-mdx-jsx@3.2.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-mdx-jsx",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-mdx-jsx",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-mdx-jsx\\license"
+    },
+    "mdast-util-mdxjs-esm@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-mdxjs-esm",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-mdxjs-esm",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-mdxjs-esm\\license"
+    },
+    "mdast-util-phrasing@4.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-phrasing",
+        "publisher": "Victor Felder",
+        "email": "victor@draft.li",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-phrasing",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-phrasing\\license"
+    },
+    "mdast-util-to-hast@13.2.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-to-hast",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-to-hast",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-to-hast\\license"
+    },
+    "mdast-util-to-markdown@2.2.6": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-to-markdown",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-to-markdown",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-to-markdown\\license"
+    },
+    "mdast-util-to-string@4.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/mdast-util-to-string",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-to-string",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdast-util-to-string\\license"
+    },
+    "mdn-data@2.27.1": {
+        "licenses": "CC0-1.0",
+        "repository": "https://github.com/mdn/data",
+        "publisher": "Mozilla Developer Network",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdn-data",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mdn-data\\LICENSE"
+    },
+    "micromark-core-commonmark@2.0.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-core-commonmark",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-core-commonmark\\license"
+    },
+    "micromark-factory-destination@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-destination",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-destination\\license"
+    },
+    "micromark-factory-label@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-label",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-label\\license"
+    },
+    "micromark-factory-space@2.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-space",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-space\\license"
+    },
+    "micromark-factory-title@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-title",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-title\\license"
+    },
+    "micromark-factory-whitespace@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-whitespace",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-factory-whitespace\\license"
+    },
+    "micromark-util-character@2.1.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-character",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-character\\license"
+    },
+    "micromark-util-chunked@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-chunked",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-chunked\\license"
+    },
+    "micromark-util-classify-character@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-classify-character",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-classify-character\\license"
+    },
+    "micromark-util-combine-extensions@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-combine-extensions",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-combine-extensions\\license"
+    },
+    "micromark-util-decode-numeric-character-reference@2.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-decode-numeric-character-reference",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-decode-numeric-character-reference\\license"
+    },
+    "micromark-util-decode-string@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-decode-string",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-decode-string\\license"
+    },
+    "micromark-util-edit-map@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-edit-map",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-edit-map\\license"
+    },
+    "micromark-util-encode@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-encode",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-encode\\license"
+    },
+    "micromark-util-html-tag-name@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-html-tag-name",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-html-tag-name\\license"
+    },
+    "micromark-util-normalize-identifier@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-normalize-identifier",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-normalize-identifier\\license"
+    },
+    "micromark-util-resolve-all@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-resolve-all",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-resolve-all\\license"
+    },
+    "micromark-util-sanitize-uri@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-sanitize-uri",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-sanitize-uri\\license"
+    },
+    "micromark-util-subtokenize@2.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-subtokenize",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-subtokenize\\license"
+    },
+    "micromark-util-symbol@2.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-symbol",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-symbol\\license"
+    },
+    "micromark-util-types@2.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-types",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark-util-types\\license"
+    },
+    "micromark@4.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/micromark/micromark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\micromark\\license"
+    },
+    "mime-db@1.52.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/mime-db",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts\\node_modules\\mime-db",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts\\node_modules\\mime-db\\LICENSE"
+    },
+    "mime-db@1.54.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/mime-db",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mime-db",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mime-db\\LICENSE"
+    },
+    "mime-types@2.1.35": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/mime-types",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts\\node_modules\\mime-types",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts\\node_modules\\mime-types\\LICENSE"
+    },
+    "mime-types@3.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/mime-types",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mime-types",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mime-types\\LICENSE"
+    },
+    "mimic-function@5.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/mimic-function",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mimic-function",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\mimic-function\\license"
+    },
+    "minimist@1.2.8": {
+        "licenses": "MIT",
+        "repository": "https://github.com/minimistjs/minimist",
+        "publisher": "James Halliday",
+        "email": "mail@substack.net",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\minimist",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\minimist\\LICENSE"
+    },
+    "module-details-from-path@1.0.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/watson/module-details-from-path",
+        "publisher": "Thomas Watson",
+        "email": "w@tson.dk",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\module-details-from-path",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\module-details-from-path\\LICENSE"
+    },
+    "ms@2.1.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/vercel/ms",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ms",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ms\\license.md"
+    },
+    "negotiator@0.6.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/negotiator",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts\\node_modules\\negotiator",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\accepts\\node_modules\\negotiator\\LICENSE"
+    },
+    "nodemailer@10.0.13": {
+        "licenses": "MIT-0",
+        "repository": "https://github.com/nodemailer/nodemailer",
+        "publisher": "Andris Reinman",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\nodemailer",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\nodemailer\\LICENSE"
+    },
+    "nypm@0.6.6": {
+        "licenses": "MIT",
+        "repository": "https://github.com/unjs/nypm",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\nypm",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\nypm\\LICENSE"
+    },
+    "object-assign@4.1.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/object-assign",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\object-assign",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\object-assign\\license"
+    },
+    "on-exit-leak-free@2.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mcollina/on-exit-or-gc",
+        "publisher": "Matteo Collina",
+        "email": "hello@matteocollina.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\on-exit-leak-free",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\on-exit-leak-free\\LICENSE"
+    },
+    "p-limit@2.3.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/p-limit",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\p-limit",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\p-limit\\license"
+    },
+    "p-locate@4.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/p-locate",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\p-locate",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\p-locate\\license"
+    },
+    "p-try@2.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/p-try",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\p-try",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\p-try\\license"
+    },
+    "parse-entities@4.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/parse-entities",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\parse-entities",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\parse-entities\\license"
+    },
+    "parseley@0.12.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/parseley",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\parseley",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\parseley\\LICENSE"
+    },
+    "parseley@0.13.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/parseley",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\parseley",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\parseley\\LICENSE"
+    },
+    "path-exists@4.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/path-exists",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\path-exists",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\path-exists\\license"
+    },
+    "pathe@2.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/unjs/pathe",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pathe",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pathe\\LICENSE"
+    },
+    "peberminta@0.10.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/peberminta",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\peberminta",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\peberminta\\LICENSE"
+    },
+    "peberminta@0.9.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/peberminta",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\peberminta",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\peberminta\\LICENSE"
+    },
+    "picocolors@1.1.1": {
+        "licenses": "ISC",
+        "repository": "https://github.com/alexeyraspopov/picocolors",
+        "publisher": "Alexey Raspopov",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\picocolors",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\picocolors\\LICENSE"
+    },
+    "picospinner@3.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/tinylibs/picospinner",
+        "publisher": "PondWader",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\picospinner",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\picospinner\\LICENSE"
+    },
+    "pino-abstract-transport@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/pinojs/pino-abstract-transport",
+        "publisher": "Matteo Collina",
+        "email": "hello@matteocollina.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pino-abstract-transport",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pino-abstract-transport\\LICENSE"
+    },
+    "pino-std-serializers@7.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/pinojs/pino-std-serializers",
+        "publisher": "James Sumners",
+        "email": "james.sumners@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pino-std-serializers",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pino-std-serializers\\LICENSE"
+    },
+    "pino@10.4.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/pinojs/pino",
+        "publisher": "Matteo Collina",
+        "email": "hello@matteocollina.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pino",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pino\\LICENSE"
+    },
+    "pngjs@5.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/lukeapage/pngjs",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pngjs",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\pngjs\\LICENSE"
+    },
+    "prettier@3.10.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/prettier/prettier",
+        "publisher": "James Long",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\prettier",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\prettier\\LICENSE"
+    },
+    "prismjs@1.30.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/PrismJS/prism",
+        "publisher": "Lea Verou",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\prismjs",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\prismjs\\LICENSE"
+    },
+    "process-warning@5.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fastify/process-warning",
+        "publisher": "Tomas Della Vedova",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\process-warning",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\process-warning\\LICENSE"
+    },
+    "prompts@2.4.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/terkelg/prompts",
+        "publisher": "Terkel Gjervig",
+        "email": "terkel@terkel.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\prompts",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\prompts\\license"
+    },
+    "property-information@7.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/property-information",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\property-information",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\property-information\\license"
+    },
+    "punycode.js@2.3.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mathiasbynens/punycode.js",
+        "publisher": "Mathias Bynens",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\punycode.js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\punycode.js\\LICENSE-MIT.txt"
+    },
+    "qrcode@1.5.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/soldair/node-qrcode",
+        "publisher": "Ryan Day",
+        "email": "soldair@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\qrcode",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\qrcode\\license"
+    },
+    "quick-format-unescaped@4.0.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/davidmarkclements/quick-format",
+        "publisher": "David Mark Clements",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\quick-format-unescaped",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\quick-format-unescaped\\LICENSE"
+    },
+    "react-chartjs-2@5.3.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/reactchartjs/react-chartjs-2",
+        "publisher": "Jeremy Ayerst",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-chartjs-2",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-chartjs-2\\LICENSE"
+    },
+    "react-dom@19.2.8": {
+        "licenses": "MIT",
+        "repository": "https://github.com/react/react",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-dom",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-dom\\LICENSE"
+    },
+    "react-email@6.11.20": {
+        "licenses": "MIT",
+        "repository": "https://github.com/resend/react-email",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\license.md"
+    },
+    "react-i18next@17.0.13": {
+        "licenses": "MIT",
+        "repository": "https://github.com/i18next/react-i18next",
+        "publisher": "Jan Mühlemann",
+        "email": "jan.muehlemann@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-i18next",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-i18next\\LICENSE"
+    },
+    "react-markdown@10.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/remarkjs/react-markdown",
+        "publisher": "Espen Hovlandsdal",
+        "email": "espen@hovlandsdal.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-markdown",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-markdown\\license"
+    },
+    "react-router-dom@7.18.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/remix-run/react-router",
+        "publisher": "Remix Software",
+        "email": "hello@remix.run",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-router-dom",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-router-dom\\LICENSE.md"
+    },
+    "react-router@7.18.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/remix-run/react-router",
+        "publisher": "Remix Software",
+        "email": "hello@remix.run",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-router",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-router\\LICENSE.md"
+    },
+    "react@19.2.8": {
+        "licenses": "MIT",
+        "repository": "https://github.com/react/react",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react\\LICENSE"
+    },
+    "readdirp@5.1.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/paulmillr/readdirp",
+        "publisher": "Thorsten Lorenz",
+        "email": "thlorenz@gmx.de",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\readdirp",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\readdirp\\LICENSE"
+    },
+    "real-require@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/pinojs/real-require",
+        "publisher": "Paolo Insogna",
+        "email": "shogun@cowtech.it",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\real-require",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\real-require\\LICENSE.md"
+    },
+    "remark-parse@11.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/remarkjs/remark.git#main",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\remark-parse",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\remark-parse\\license"
+    },
+    "remark-rehype@11.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/remarkjs/remark-rehype",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\remark-rehype",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\remark-rehype\\license"
+    },
+    "require-directory@2.1.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/troygoode/node-require-directory",
+        "publisher": "Troy Goode",
+        "email": "troygoode@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-directory",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-directory\\LICENSE"
+    },
+    "require-from-string@2.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/floatdrop/require-from-string",
+        "publisher": "Vsevolod Strukchinsky",
+        "email": "floatdrop@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-from-string",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-from-string\\license"
+    },
+    "require-in-the-middle@8.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nodejs/require-in-the-middle",
+        "publisher": "Thomas Watson Steen",
+        "email": "w@tson.dk",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-in-the-middle",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-in-the-middle\\LICENSE"
+    },
+    "require-main-filename@2.0.0": {
+        "licenses": "ISC",
+        "repository": "https://github.com/yargs/require-main-filename",
+        "publisher": "Ben Coe",
+        "email": "ben@npmjs.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-main-filename",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\require-main-filename\\LICENSE.txt"
+    },
+    "safe-stable-stringify@2.5.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/BridgeAR/safe-stable-stringify",
+        "publisher": "Ruben Bridgewater",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\safe-stable-stringify",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\safe-stable-stringify\\LICENSE"
+    },
+    "safer-buffer@2.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/ChALkeR/safer-buffer",
+        "publisher": "Nikita Skovoroda",
+        "email": "chalkerx@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\safer-buffer",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\safer-buffer\\LICENSE"
+    },
+    "scheduler@0.27.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/facebook/react",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\scheduler",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\scheduler\\LICENSE"
+    },
+    "selderee@0.11.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/selderee",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\selderee",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\@react-email\\render\\node_modules\\selderee\\LICENSE"
+    },
+    "selderee@0.12.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mxxii/selderee",
+        "publisher": "KillyMXI",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\selderee",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\selderee\\LICENSE"
+    },
+    "semver@7.8.5": {
+        "licenses": "ISC",
+        "repository": "https://github.com/npm/node-semver",
+        "publisher": "GitHub Inc.",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\semver",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\semver\\LICENSE"
+    },
+    "set-blocking@2.0.0": {
+        "licenses": "ISC",
+        "repository": "https://github.com/yargs/set-blocking",
+        "publisher": "Ben Coe",
+        "email": "ben@npmjs.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\set-blocking",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\set-blocking\\LICENSE.txt"
+    },
+    "set-cookie-parser@2.7.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nfriedly/set-cookie-parser",
+        "publisher": "Nathan Friedly",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\set-cookie-parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\set-cookie-parser\\LICENSE"
+    },
+    "sisteransi@1.0.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/terkelg/sisteransi",
+        "publisher": "Terkel Gjervig",
+        "email": "terkel@terkel.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\sisteransi",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\sisteransi\\license"
+    },
+    "smart-buffer@4.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/JoshGlazebrook/smart-buffer",
+        "publisher": "Josh Glazebrook",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\smart-buffer",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\smart-buffer\\LICENSE"
+    },
+    "socket.io-adapter@2.5.9": {
+        "licenses": "MIT",
+        "repository": "https://github.com/socketio/socket.io",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socket.io-adapter",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socket.io-adapter\\LICENSE"
+    },
+    "socket.io-parser@4.2.7": {
+        "licenses": "MIT",
+        "repository": "https://github.com/socketio/socket.io",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socket.io-parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socket.io-parser\\LICENSE"
+    },
+    "socket.io@4.8.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/socketio/socket.io",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socket.io",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socket.io\\LICENSE"
+    },
+    "socks@2.8.10": {
+        "licenses": "MIT",
+        "repository": "https://github.com/JoshGlazebrook/socks",
+        "publisher": "Josh Glazebrook",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socks",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\socks\\LICENSE"
+    },
+    "sonic-boom@4.2.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/pinojs/sonic-boom",
+        "publisher": "Matteo Collina",
+        "email": "hello@matteocollina.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\sonic-boom",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\sonic-boom\\LICENSE"
+    },
+    "source-map-js@1.2.1": {
+        "licenses": "BSD-3-Clause",
+        "repository": "https://github.com/7rulnik/source-map-js",
+        "publisher": "Valentin 7rulnik Semirulnik",
+        "email": "v7rulnik@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\source-map-js",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\source-map-js\\LICENSE"
+    },
+    "space-separated-tokens@2.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/space-separated-tokens",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\space-separated-tokens",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\space-separated-tokens\\license"
+    },
+    "split2@4.2.0": {
+        "licenses": "ISC",
+        "repository": "https://github.com/mcollina/split2",
+        "publisher": "Matteo Collina",
+        "email": "hello@matteocollina.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\split2",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\split2\\LICENSE"
+    },
+    "string-width@4.2.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/string-width",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\string-width",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\string-width\\license"
+    },
+    "stringify-entities@4.0.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/stringify-entities",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\stringify-entities",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\stringify-entities\\license"
+    },
+    "strip-ansi@6.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/chalk/strip-ansi",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\strip-ansi",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\strip-ansi\\license"
+    },
+    "strip-bom@3.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/strip-bom",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\strip-bom",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\strip-bom\\license"
+    },
+    "stubborn-fs@2.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fabiospampinato/stubborn-fs",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\stubborn-fs",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\stubborn-fs\\license"
+    },
+    "stubborn-utils@1.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fabiospampinato/stubborn-utils",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\stubborn-utils",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\stubborn-utils\\license"
+    },
+    "style-to-object@2.0.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/remarkablemark/style-to-object",
+        "publisher": "Mark",
+        "email": "mark@remarkablemark.org",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\style-to-object",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\style-to-object\\LICENSE"
+    },
+    "tagged-tag@1.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/tagged-tag",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tagged-tag",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tagged-tag\\license"
+    },
+    "tailwindcss@4.3.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/tailwindlabs/tailwindcss",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\tailwindcss",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\react-email\\node_modules\\tailwindcss\\LICENSE"
+    },
+    "thread-stream@4.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/mcollina/thread-stream",
+        "publisher": "Matteo Collina",
+        "email": "hello@matteocollina.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\thread-stream",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\thread-stream\\LICENSE"
+    },
+    "tinyexec@1.3.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/tinylibs/tinyexec",
+        "publisher": "James Garbutt",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tinyexec",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tinyexec\\LICENSE"
+    },
+    "tlds@1.261.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/stephenmathieson/node-tlds",
+        "publisher": "Stephen Mathieson",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tlds",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tlds\\LICENSE"
+    },
+    "trim-lines@3.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/trim-lines",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\trim-lines",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\trim-lines\\license"
+    },
+    "trough@2.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/trough",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\trough",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\trough\\license"
+    },
+    "tsconfig-paths@4.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/dividab/tsconfig-paths",
+        "publisher": "Jonas Kello",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tsconfig-paths",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tsconfig-paths\\LICENSE"
+    },
+    "tslib@2.8.1": {
+        "licenses": "0BSD",
+        "repository": "https://github.com/Microsoft/tslib",
+        "publisher": "Microsoft Corp.",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tslib",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\tslib\\LICENSE.txt"
+    },
+    "type-fest@5.10.0": {
+        "licenses": "(MIT OR CC0-1.0)",
+        "repository": "https://github.com/sindresorhus/type-fest",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dot-prop\\node_modules\\type-fest",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\dot-prop\\node_modules\\type-fest\\license-cc0"
+    },
+    "typescript@6.0.3": {
+        "licenses": "Apache-2.0",
+        "repository": "https://github.com/microsoft/TypeScript",
+        "publisher": "Microsoft Corp.",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\typescript",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\typescript\\LICENSE.txt"
+    },
+    "uc.micro@2.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/markdown-it/uc.micro",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\uc.micro",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\uc.micro\\LICENSE.txt"
+    },
+    "uint8array-extras@1.6.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/uint8array-extras",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\uint8array-extras",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\uint8array-extras\\license"
+    },
+    "undici-types@8.9.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/nodejs/undici",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\undici-types",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\undici-types\\LICENSE"
+    },
+    "unified@11.0.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/unifiedjs/unified",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unified",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unified\\license"
+    },
+    "unist-util-is@6.0.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/unist-util-is",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-is",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-is\\license"
+    },
+    "unist-util-position@5.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/unist-util-position",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-position",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-position\\license"
+    },
+    "unist-util-stringify-position@4.0.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/unist-util-stringify-position",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-stringify-position",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-stringify-position\\license"
+    },
+    "unist-util-visit-parents@6.1.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/unist-util-visit-parents",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-visit-parents",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-visit-parents\\license"
+    },
+    "unist-util-visit@5.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/syntax-tree/unist-util-visit",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-visit",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\unist-util-visit\\license"
+    },
+    "use-sync-external-store@1.7.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/react/react",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\use-sync-external-store",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\use-sync-external-store\\LICENSE"
+    },
+    "vary@1.1.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/jshttp/vary",
+        "publisher": "Douglas Christopher Wilson",
+        "email": "doug@somethingdoug.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\vary",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\vary\\LICENSE"
+    },
+    "vfile-message@4.0.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/vfile/vfile-message",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\vfile-message",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\vfile-message\\license"
+    },
+    "vfile@6.0.3": {
+        "licenses": "MIT",
+        "repository": "https://github.com/vfile/vfile",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\vfile",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\vfile\\license"
+    },
+    "when-exit@2.1.5": {
+        "licenses": "MIT",
+        "repository": "https://github.com/fabiospampinato/when-exit",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\when-exit",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\when-exit\\license"
+    },
+    "which-module@2.0.1": {
+        "licenses": "ISC",
+        "repository": "https://github.com/nexdrew/which-module",
+        "publisher": "nexdrew",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\which-module",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\which-module\\LICENSE"
+    },
+    "wrap-ansi@6.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/chalk/wrap-ansi",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\wrap-ansi",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\wrap-ansi\\license"
+    },
+    "ws@8.23.2": {
+        "licenses": "MIT",
+        "repository": "https://github.com/websockets/ws",
+        "publisher": "Einar Otto Stangvik",
+        "email": "einaros@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ws",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\ws\\LICENSE"
+    },
+    "y18n@4.0.3": {
+        "licenses": "ISC",
+        "repository": "https://github.com/yargs/y18n",
+        "publisher": "Ben Coe",
+        "email": "ben@npmjs.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\y18n",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\y18n\\LICENSE"
+    },
+    "yargs-parser@18.1.3": {
+        "licenses": "ISC",
+        "repository": "https://github.com/yargs/yargs-parser",
+        "publisher": "Ben Coe",
+        "email": "ben@npmjs.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\yargs-parser",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\yargs-parser\\LICENSE.txt"
+    },
+    "yargs@15.4.1": {
+        "licenses": "MIT",
+        "repository": "https://github.com/yargs/yargs",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\yargs",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\yargs\\LICENSE"
+    },
+    "yoctocolors@2.2.0": {
+        "licenses": "MIT",
+        "repository": "https://github.com/sindresorhus/yoctocolors",
+        "publisher": "Sindre Sorhus",
+        "email": "sindresorhus@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\yoctocolors",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\yoctocolors\\license"
+    },
+    "zwitch@2.0.4": {
+        "licenses": "MIT",
+        "repository": "https://github.com/wooorm/zwitch",
+        "publisher": "Titus Wormer",
+        "email": "tituswormer@gmail.com",
+        "path": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\zwitch",
+        "licenseFile": "C:\\Users\\MY\\Desktop\\SaaS\\Godwit\\node_modules\\zwitch\\license"
+    }
+}

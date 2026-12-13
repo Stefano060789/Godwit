@@ -3472,6 +3472,19 @@ textarea {
 .business-data-discovered-preview { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .business-data-discovered-colors { display: flex; gap: 8px; }
 .color-swatch { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+
+.business-data-branding-explanation { margin-top: 8px; }
+.business-data-branding-explanation summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 8px 0; }
+.business-data-color-explanation { display: grid; gap: 12px; padding-top: 8px; }
+.business-data-color-item { display: flex; align-items: flex-start; gap: 12px; }
+.business-data-color-item .color-swatch { width: 36px; height: 36px; border-radius: 8px; margin-top: 2px; }
+.business-data-color-item strong { display: block; color: var(--ink); margin-bottom: 4px; }
+.business-data-color-item p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+
+.business-data-branding-templates { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.business-data-branding-templates label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+.business-data-branding-templates select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.business-data-branding-templates p { margin: 8px 0 0; color: var(--muted); font-size: 0.88rem; }
 .business-data-source { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .business-data-source strong { color: var(--ink); }
 .business-data-source p { margin: 0; color: var(--muted); font-size: 0.9rem; }

@@ -158,6 +158,9 @@ export function eggPrintDocument({ t, returnUrl, format }) {
       .dimensions{background:#edf4f1;padding:12px;border-radius:9px;line-height:1.7;margin:16px 0}
       button,a{display:flex;align-items:center;justify-content:center;width:100%;padding:10px;text-decoration:none}
       button{border:0;background:#176f68;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:wait}a{margin-top:8px;color:#284542;border:1px solid #cbd7d1}
+      .branding-link{margin-top:12px;padding:12px;background:#f0f7f5;border:1px solid #c8e6e0;border-radius:9px;text-align:center}
+      .branding-link a{color:#0f766e;font-weight:700;text-decoration:underline;padding:0;min-height:auto;width:auto;display:inline}
+      .branding-link a:hover{color:#0a5d55}
       #print-status{font-size:13px}#print-status[role=alert]{color:#a33b32}
       @media(max-width:640px){body{padding:12px}.print-layout{grid-template-columns:minmax(0,1fr);gap:12px}.print-controls{position:static;grid-row:1;padding:16px}.print-preview{padding:12px}.dimensions{margin:10px 0}}
       @media print{body{padding:0;background:white}.print-layout{display:block;max-width:none}.print-controls{display:none!important}.print-preview{padding:0;border:0;border-radius:0;background:none}.poster{max-width:none;margin:auto;break-inside:avoid}}
@@ -169,6 +172,9 @@ export function eggPrintDocument({ t, returnUrl, format }) {
         <p>${text("printScale", "Print at 100% / actual size. Turn off browser headers and footers. Dimensions include the QR's white quiet zone.")}</p>
         <button id="print-button" type="button" disabled>${text("printAction", "Choose printer")}</button>
         <a href="${escape(returnUrl)}">${text("returnToDashboard", "Back to Godwit")}</a>
+        <div class="branding-link">
+          <a href="/admin?tab=business" target="_blank" rel="noopener noreferrer">${text("brandingSettingsLink", "Change logo & colors in Branding settings")}</a>
+        </div>
         <p id="print-status" role="status">${text("preparingQr", "Preparing the QR code...")}</p>
       </section></main></body></html>`;
 }

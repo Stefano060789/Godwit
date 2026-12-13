@@ -57,7 +57,10 @@ window.addEventListener(COOKIE_CONSENT_EVENT, (event) => {
 });
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.error));
+  window.addEventListener("load", async () => {
+    const { registerSW } = await import("virtual:pwa-register");
+    registerSW({ immediate: true, onNeedRefresh: () => {}, onOfflineReady: () => {} });
+  });
 }
 
 function PageLoading() {

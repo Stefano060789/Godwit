@@ -7,6 +7,16 @@ import BusinessResearch from "./BusinessResearch";
 import { safeBusinessUrl } from "../lib/businessLinks";
 import { saveWorkspaceBranding } from "../lib/workspaceProfile";
 
+const BRANDING_TEMPLATES = [
+  { id: "hospitality", name: "Hospitality", description: "Warm teal & gold for restaurants, cafés, hotels", primaryColor: "#0f766e", accentColor: "#dfba73" },
+  { id: "retail", name: "Retail", description: "Clean blue & charcoal for shops, boutiques", primaryColor: "#2563eb", accentColor: "#1e293b" },
+  { id: "events", name: "Events", description: "Vibrant coral & navy for venues, festivals", primaryColor: "#e67e22", accentColor: "#1a252f" },
+  { id: "wellness", name: "Wellness", description: "Calm sage & cream for spas, studios, clinics", primaryColor: "#4a7c59", accentColor: "#f5f0e1" },
+  { id: "creative", name: "Creative", description: "Bold purple & amber for studios, galleries", primaryColor: "#7c3aed", accentColor: "#f59e0b" },
+  { id: "professional", name: "Professional", description: "Trustworthy navy & slate for services, offices", primaryColor: "#1e3a5f", accentColor: "#64748b" },
+  { id: "godwit", name: "Godwit Default", description: "Original Godwit teal & dark teal", primaryColor: "#0f766e", accentColor: "#172b2b" }
+];
+
 export default function BusinessData({ workspaceId, canManage, canManageBranding, t, onBrandingSaved, workspaceProfile }) {
   const [sources, setSources] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -223,6 +233,48 @@ export default function BusinessData({ workspaceId, canManage, canManageBranding
               <h3 id="branding-title">{t("admin.businessData.branding", { defaultValue: "Branding" })}</h3>
               {!canManageBranding ? <p>{t("admin.businessData.brandingOwnerOnly", { defaultValue: "Only the workspace owner can change branding." })}</p> : <>
               <p>{t("admin.businessData.brandingDescription", { defaultValue: "Your logo and colors appear on visitor Eggs and printed QR codes. Discovered branding from website imports is shown below — apply it or set your own." })}</p>
+              <div className="business-data-branding-explanation">
+                <details>
+                  <summary>{t("admin.businessData.colorExplanationTitle", { defaultValue: "What do the colors control?" })}</summary>
+                  <div className="business-data-color-explanation">
+                    <div className="business-data-color-item">
+                      <span className="color-swatch" style={{ background: branding.primaryColor }} />
+                      <div>
+                        <strong>{t("admin.businessData.primaryColor", { defaultValue: "Primary color" })}</strong>
+                        <p>{t("admin.businessData.primaryColorExplanation", { defaultValue: "Used for the Egg background, main buttons, links, and the QR code's dark modules. This is your main brand color that visitors see most." })}</p>
+                      </div>
+                    </div>
+                    <div className="business-data-color-item">
+                      <span className="color-swatch" style={{ background: branding.accentColor }} />
+                      <div>
+                        <strong>{t("admin.businessData.accentColor", { defaultValue: "Accent color" })}</strong>
+                        <p>{t("admin.businessData.accentColorExplanation", { defaultValue: "Used for the Egg border/stroke, secondary highlights, and the QR code's quiet zone accent. Provides contrast and visual distinction." })}</p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+              <div className="business-data-branding-templates">
+                <label>{t("admin.businessData.brandingTemplate", { defaultValue: "Quick-start template" })}</label>
+                <select
+                  value=""
+                  onChange={(event) => {
+                    const template = BRANDING_TEMPLATES.find(t => t.id === event.target.value);
+                    if (template) {
+                      setBranding(prev => ({ ...prev, primaryColor: template.primaryColor, accentColor: template.accentColor }));
+                    }
+                    event.target.value = "";
+                  }}
+                >
+                  <option value="" disabled selected>{t("admin.businessData.chooseTemplate", { defaultValue: "Choose a template..." })}</option>
+                  {BRANDING_TEMPLATES.map(template => (
+                    <option key={template.id} value={template.id}>
+                      {template.name} — {template.description}
+                    </option>
+                  ))}
+                </select>
+                <p>{t("admin.businessData.templateHint", { defaultValue: "Templates set both colors at once. You can still adjust them individually after applying." })}</p>
+              </div>
               {discoveredBranding && (
                 <div className="business-data-discovered-branding">
                   <p>{t("admin.businessData.discoveredBranding", { defaultValue: "Discovered from website import:" })}</p>
