@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "@lizenz/checker": "^0.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.5.4",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.26",
