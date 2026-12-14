@@ -1405,11 +1405,13 @@ export default function Admin() {
         businessType={workspaceProfile.businessType}
         businessDescription={workspaceProfile.businessDescription}
         canManage={permission.canManageWorkspace}
+        canManageBranding={currentUserRole === "owner"}
         onSaved={(profile) => setWorkspaceProfile((current) => ({ ...current, ...profile }))}
+        onBrandingSaved={(saved) => setWorkspaceProfile((current) => ({ ...current, ...saved }))}
+        workspaceProfile={workspaceProfile}
         t={t}
       />}
-      {activeTab === "business" && workspaceUserId && <BusinessData workspaceId={workspaceUserId} canManage={permission.canManageWorkspace} canManageBranding={currentUserRole === "owner"} t={t} workspaceProfile={workspaceProfile}
-        onBrandingSaved={(saved) => setWorkspaceProfile((current) => ({ ...current, ...saved }))} />}
+      {activeTab === "business" && workspaceUserId && <BusinessData workspaceId={workspaceUserId} canManage={permission.canManageWorkspace} t={t} workspaceProfile={workspaceProfile} />}
       {activeTab === "goal" && <EggGoal
         businessType={workspaceProfile.businessType}
         initialSelection={startSelection}

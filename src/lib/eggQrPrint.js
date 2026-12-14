@@ -173,7 +173,7 @@ export function eggPrintDocument({ t, returnUrl, format }) {
         <button id="print-button" type="button" disabled>${text("printAction", "Choose printer")}</button>
         <a href="${escape(returnUrl)}">${text("returnToDashboard", "Back to Godwit")}</a>
         <div class="branding-link">
-          <a href="/admin?tab=business" target="_blank" rel="noopener noreferrer">${text("brandingSettingsLink", "Change logo & colors in Branding settings")}</a>
+                  <a href="/admin?tab=your-business" target="_blank" rel="noopener noreferrer">${text("brandingSettingsLink", "Change logo & colors in Branding settings")}</a>
         </div>
         <p id="print-status" role="status">${text("preparingQr", "Preparing the QR code...")}</p>
       </section></main></body></html>`;

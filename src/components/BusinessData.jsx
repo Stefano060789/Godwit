@@ -5,19 +5,8 @@ import {
 } from "../lib/businessData";
 import BusinessResearch from "./BusinessResearch";
 import { safeBusinessUrl } from "../lib/businessLinks";
-import { saveWorkspaceBranding } from "../lib/workspaceProfile";
 
-const BRANDING_TEMPLATES = [
-  { id: "hospitality", name: "Hospitality", description: "Warm teal & gold for restaurants, cafés, hotels", primaryColor: "#0f766e", accentColor: "#dfba73" },
-  { id: "retail", name: "Retail", description: "Clean blue & charcoal for shops, boutiques", primaryColor: "#2563eb", accentColor: "#1e293b" },
-  { id: "events", name: "Events", description: "Vibrant coral & navy for venues, festivals", primaryColor: "#e67e22", accentColor: "#1a252f" },
-  { id: "wellness", name: "Wellness", description: "Calm sage & cream for spas, studios, clinics", primaryColor: "#4a7c59", accentColor: "#f5f0e1" },
-  { id: "creative", name: "Creative", description: "Bold purple & amber for studios, galleries", primaryColor: "#7c3aed", accentColor: "#f59e0b" },
-  { id: "professional", name: "Professional", description: "Trustworthy navy & slate for services, offices", primaryColor: "#1e3a5f", accentColor: "#64748b" },
-  { id: "godwit", name: "Godwit Default", description: "Original Godwit teal & dark teal", primaryColor: "#0f766e", accentColor: "#172b2b" }
-];
-
-export default function BusinessData({ workspaceId, canManage, canManageBranding, t, onBrandingSaved, workspaceProfile }) {
+export default function BusinessData({ workspaceId, canManage, t, workspaceProfile }) {
   const [sources, setSources] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -30,26 +19,11 @@ export default function BusinessData({ workspaceId, canManage, canManageBranding
   const websiteFileInput = useRef(null);
   const [instagram, setInstagram] = useState("");
   const [facebook, setFacebook] = useState("");
-  const [branding, setBranding] = useState(() => ({
-    logoUrl: workspaceProfile?.logoUrl || "",
-    primaryColor: workspaceProfile?.primaryColor || "#0f766e",
-    accentColor: workspaceProfile?.accentColor || "#172b2b"
-  }));
-  const [discoveredBranding, setDiscoveredBranding] = useState(null);
   const scope = useRef({ workspaceId, canManage, generation: 0 });
   if (scope.current.workspaceId !== workspaceId || scope.current.canManage !== canManage) {
     scope.current = { workspaceId, canManage, generation: scope.current.generation + 1 };
   }
   const [reload, setReload] = useState(0);
-
-  useEffect(() => {
-    setBranding({
-      logoUrl: workspaceProfile?.logoUrl || "",
-      primaryColor: workspaceProfile?.primaryColor || "#0f766e",
-      accentColor: workspaceProfile?.accentColor || "#172b2b"
-    });
-    setDiscoveredBranding(null);
-  }, [workspaceId, workspaceProfile?.logoUrl, workspaceProfile?.primaryColor, workspaceProfile?.accentColor]);
 
   useEffect(() => {
     let active = true;
@@ -171,10 +145,7 @@ export default function BusinessData({ workspaceId, canManage, canManageBranding
             <form className="business-data-form" onSubmit={(event) => {
               event.preventDefault();
               perform(async () => {
-                const result = await importBusinessWebsite(workspaceId, website);
-                if (result?.branding && (result.branding.logoUrl || result.branding.primaryColor || result.branding.accentColor)) {
-                  setDiscoveredBranding(result.branding);
-                }
+                await importBusinessWebsite(workspaceId, website);
               }, () => setWebsite(""), "website-import");
             }}>
               <label>{t("admin.businessData.website", { defaultValue: "Website" })}
@@ -194,10 +165,7 @@ export default function BusinessData({ workspaceId, canManage, canManageBranding
               <button className="goal-button" type="button" disabled={disabled || !websiteFile} onClick={(event) => {
                 if (!event.currentTarget.form.reportValidity()) return;
                 perform(async () => {
-                  const result = await uploadBusinessWebsite(workspaceId, website, websiteFile);
-                  if (result?.branding && (result.branding.logoUrl || result.branding.primaryColor || result.branding.accentColor)) {
-                    setDiscoveredBranding(result.branding);
-                  }
+                  await uploadBusinessWebsite(workspaceId, website, websiteFile);
                 }, () => {
                   setWebsite("");
                   setWebsiteFile(null);
@@ -229,98 +197,6 @@ export default function BusinessData({ workspaceId, canManage, canManageBranding
               <button className="goal-button" type="submit" disabled={disabled}>{t("admin.businessData.saveFacebook", { defaultValue: "Save link" })}</button>
               {status.key === "facebook" && <p className="business-data-message" role={status.isError ? "alert" : "status"}>{status.message}</p>}
             </form>
-            <section className="business-data-form" aria-labelledby="branding-title">
-              <h3 id="branding-title">{t("admin.businessData.branding", { defaultValue: "Branding" })}</h3>
-              {!canManageBranding ? <p>{t("admin.businessData.brandingOwnerOnly", { defaultValue: "Only the workspace owner can change branding." })}</p> : <>
-              <p>{t("admin.businessData.brandingDescription", { defaultValue: "Your logo and colors appear on visitor Eggs and printed QR codes. Discovered branding from website imports is shown below — apply it or set your own." })}</p>
-              <div className="business-data-branding-explanation">
-                <details>
-                  <summary>{t("admin.businessData.colorExplanationTitle", { defaultValue: "What do the colors control?" })}</summary>
-                  <div className="business-data-color-explanation">
-                    <div className="business-data-color-item">
-                      <span className="color-swatch" style={{ background: branding.primaryColor }} />
-                      <div>
-                        <strong>{t("admin.businessData.primaryColor", { defaultValue: "Primary color" })}</strong>
-                        <p>{t("admin.businessData.primaryColorExplanation", { defaultValue: "Used for the Egg background, main buttons, links, and the QR code's dark modules. This is your main brand color that visitors see most." })}</p>
-                      </div>
-                    </div>
-                    <div className="business-data-color-item">
-                      <span className="color-swatch" style={{ background: branding.accentColor }} />
-                      <div>
-                        <strong>{t("admin.businessData.accentColor", { defaultValue: "Accent color" })}</strong>
-                        <p>{t("admin.businessData.accentColorExplanation", { defaultValue: "Used for the Egg border/stroke, secondary highlights, and the QR code's quiet zone accent. Provides contrast and visual distinction." })}</p>
-                      </div>
-                    </div>
-                  </div>
-                </details>
-              </div>
-              <div className="business-data-branding-templates">
-                <label>{t("admin.businessData.brandingTemplate", { defaultValue: "Quick-start template" })}</label>
-                <select
-                  value=""
-                  onChange={(event) => {
-                    const template = BRANDING_TEMPLATES.find(t => t.id === event.target.value);
-                    if (template) {
-                      setBranding(prev => ({ ...prev, primaryColor: template.primaryColor, accentColor: template.accentColor }));
-                    }
-                    event.target.value = "";
-                  }}
-                >
-                  <option value="" disabled selected>{t("admin.businessData.chooseTemplate", { defaultValue: "Choose a template..." })}</option>
-                  {BRANDING_TEMPLATES.map(template => (
-                    <option key={template.id} value={template.id}>
-                      {template.name} — {template.description}
-                    </option>
-                  ))}
-                </select>
-                <p>{t("admin.businessData.templateHint", { defaultValue: "Templates set both colors at once. You can still adjust them individually after applying." })}</p>
-              </div>
-              {discoveredBranding && (
-                <div className="business-data-discovered-branding">
-                  <p>{t("admin.businessData.discoveredBranding", { defaultValue: "Discovered from website import:" })}</p>
-                  <div className="business-data-discovered-preview">
-                    {safeBusinessUrl(discoveredBranding.logoUrl) && <img src={safeBusinessUrl(discoveredBranding.logoUrl)} alt="" style={{ maxHeight: 44, maxWidth: 160 }} />}
-                    <div className="business-data-discovered-colors">
-                      {discoveredBranding.primaryColor && <span className="color-swatch" style={{ background: discoveredBranding.primaryColor }} title={t("admin.businessData.primaryColor", { defaultValue: "Primary color" })} />}
-                      {discoveredBranding.accentColor && <span className="color-swatch" style={{ background: discoveredBranding.accentColor }} title={t("admin.businessData.accentColor", { defaultValue: "Accent color" })} />}
-                    </div>
-                  </div>
-                  <button className="goal-button" type="button" disabled={busy} onClick={() => {
-                    setBranding(prev => ({
-                      logoUrl: safeBusinessUrl(discoveredBranding.logoUrl) || prev.logoUrl,
-                      primaryColor: discoveredBranding.primaryColor || prev.primaryColor,
-                      accentColor: discoveredBranding.accentColor || prev.accentColor
-                    }));
-                    setDiscoveredBranding(null);
-                  }}>{t("admin.businessData.applyDiscovered", { defaultValue: "Apply discovered branding" })}</button>
-                </div>
-              )}
-              <form className="business-data-form" onSubmit={(event) => {
-                event.preventDefault();
-                perform(async () => {
-                  const saved = await saveWorkspaceBranding(workspaceId, {
-                    logoUrl: branding.logoUrl || null,
-                    primaryColor: branding.primaryColor,
-                    accentColor: branding.accentColor
-                  });
-                  if (onBrandingSaved) onBrandingSaved(saved);
-                }, () => {}, "branding", t("admin.businessData.savingBranding", { defaultValue: "Saving branding..." }));
-              }}>
-                <label>{t("admin.businessData.logoUrl", { defaultValue: "Logo URL" })}
-                  <input type="url" maxLength={500} placeholder="https://example.com/logo.png" value={branding.logoUrl} onChange={(event) => setBranding(prev => ({ ...prev, logoUrl: event.target.value }))} />
-                </label>
-                <p>{t("admin.businessData.logoUrlHint", { defaultValue: "HTTPS URL to your logo (PNG, SVG, WebP). Recommended: square, transparent background." })}</p>
-                <label>{t("admin.businessData.primaryColor", { defaultValue: "Primary color" })}
-                  <input type="color" value={branding.primaryColor} onChange={(event) => setBranding(prev => ({ ...prev, primaryColor: event.target.value }))} />
-                </label>
-                <label>{t("admin.businessData.accentColor", { defaultValue: "Accent color" })}
-                  <input type="color" value={branding.accentColor} onChange={(event) => setBranding(prev => ({ ...prev, accentColor: event.target.value }))} />
-                </label>
-                <button className="goal-button" type="submit" disabled={busy}>{t("admin.businessData.saveBranding", { defaultValue: "Save branding" })}</button>
-                {status.key === "branding" && <p className="business-data-message" role={status.isError ? "alert" : "status"}>{status.message}</p>}
-              </form>
-              </>}
-            </section>
             <BusinessResearch key={workspaceId} workspaceId={workspaceId} t={t} />
           </>}
     </section>
