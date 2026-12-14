@@ -198,16 +198,17 @@ export default function BusinessProfile({ workspaceId, companyName = "", busines
                         <span className="color-swatch" style={{ background: branding.primaryColor }} />
                         <div>
                           <strong>{t("admin.businessData.primaryColor", { defaultValue: "Primary color" })}</strong>
-                          <p>{t("admin.businessData.primaryColorExplanation", { defaultValue: "Used for the Egg background, main buttons, links, and the QR code's dark modules. This is your main brand color that visitors see most." })}</p>
+                          <p>{t("admin.businessData.primaryColorExplanation", { defaultValue: "Your main brand color. Used for the Egg background, primary buttons, links, and key UI elements in the digital Egg that visitors interact with. This is the color people will associate most with your brand." })}</p>
                         </div>
                       </div>
                       <div className="business-data-color-item">
                         <span className="color-swatch" style={{ background: branding.accentColor }} />
                         <div>
                           <strong>{t("admin.businessData.accentColor", { defaultValue: "Accent color" })}</strong>
-                          <p>{t("admin.businessData.accentColorExplanation", { defaultValue: "Used for the Egg border/stroke, secondary highlights, and the QR code's quiet zone accent. Provides contrast and visual distinction." })}</p>
+                          <p>{t("admin.businessData.accentColorExplanation", { defaultValue: "A secondary color for contrast and highlights. Used for the Egg border, secondary buttons, focus states, and decorative accents in the digital Egg. Choose a color that complements your primary color." })}</p>
                         </div>
                       </div>
+                      <p style={{ marginTop: 12, fontSize: 13, color: "#666" }}>{t("admin.businessData.printColorNote", { defaultValue: "Note: Printed QR codes are always black on white for maximum scan reliability. Your logo appears centered in the QR code. The two custom text lines at the bottom use neutral gray." })}</p>
                     </div>
                   </details>
                 </div>
